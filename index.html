@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DREAM WORLD VLOG | โปรเจกต์ตะลุยสวนสนุกสไตล์วาไรตี้</title>
+
+    <!-- Google Fonts: Mitr & Prompt (Thai playful/modern) + M PLUS Rounded 1c (Japanese Anime accent) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Mitr:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Configuration for Kawaii Anime Palette, Fonts, Shadows & Animations -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Mitr', 'M PLUS Rounded 1c', 'sans-serif'],
+                        sans: ['Prompt', 'sans-serif'],
+                        jp: ['M PLUS Rounded 1c', 'sans-serif'],
+                    },
+                    colors: {
+                        anime: {
+                            ink: '#4A154B',       // Deep berry ink for anime outlines & legible text
+                            pink: '#FF4D94',      // Vibrant sakura hot pink
+                            pinkLight: '#FF85B8', // Sweet pastel pink
+                            pinkSoft: '#FFE4F0',  // Soft background pink
+                            cream: '#FFF7FA',     // Page base sakura-cream
+                            yellow: '#FFD43B',    // Energetic anime yellow
+                            yellowSoft: '#FFF6CC',
+                            orange: '#FF8A3D',    // Playful tangerine orange
+                            orangeSoft: '#FFEDD8',
+                            blue: '#38BDF8',      // Bright sky blue
+                            blueSoft: '#E0F4FF',
+                        }
+                    },
+                    boxShadow: {
+                        'anime': '5px 5px 0px #4A154B',
+                        'anime-sm': '3px 3px 0px #4A154B',
+                        'anime-lg': '8px 8px 0px #4A154B',
+                        'anime-pink': '6px 6px 0px #FF85B8',
+                        'anime-yellow': '6px 6px 0px #FFD43B',
+                        'anime-orange': '6px 6px 0px #FF8A3D',
+                        'anime-blue': '6px 6px 0px #38BDF8',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-10px) rotate(3deg)' },
+                        },
+                        floatReverse: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(8px) rotate(-4deg)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        sparkle: {
+                            '0%, 100%': { transform: 'scale(1) rotate(0deg)', opacity: '1' },
+                            '50%': { transform: 'scale(1.25) rotate(18deg)', opacity: '0.75' },
+                        },
+                        spinSlow: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px) scale(0.96)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'float-reverse': 'floatReverse 5s ease-in-out infinite',
+                        'marquee': 'marquee 24s linear infinite',
+                        'sparkle': 'sparkle 2.4s ease-in-out infinite',
+                        'spin-slow': 'spinSlow 26s linear infinite',
+                        'pop-in': 'popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                    },
+                    backgroundImage: {
+                        'polka-pink': 'radial-gradient(#FFB8D6 2px, transparent 2px)',
+                        'polka-white': 'radial-gradient(rgba(255,255,255,0.65) 2px, transparent 2px)',
+                    },
+                    backgroundSize: {
+                        'polka': '24px 24px',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-anime-cream text-anime-ink font-sans antialiased overflow-x-hidden selection:bg-anime-pink selection:text-white bg-polka-pink bg-polka">
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING ANIME NAVBAR                                                 -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
+        <nav class="max-w-6xl mx-auto bg-white/95 backdrop-blur-md border-[3px] border-anime-ink rounded-full shadow-anime-sm px-4 sm:px-6 py-2.5 flex items-center justify-between pointer-events-auto">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-anime-pink via-anime-orange to-anime-yellow border-2 border-anime-ink flex items-center justify-center shadow-anime-sm group-hover:scale-110 transition-transform">
+                    <span class="text-white text-lg">🎡</span>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-display font-bold text-base sm:text-lg tracking-wide text-anime-pink block">DREAM WORLD</span>
+                    <span class="font-jp text-[10px] font-extrabold text-anime-ink/70 tracking-widest block -mt-1">VLOG PROJECT ✨</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <ul class="hidden lg:flex items-center gap-1.5 font-display font-medium text-sm">
+                <li><a href="#hero" class="px-3.5 py-2 rounded-full hover:bg-anime-pinkSoft hover:text-anime-pink transition-colors">หน้าแรก</a></li>
+                <li><a href="#about" class="px-3.5 py-2 rounded-full hover:bg-anime-yellowSoft hover:text-anime-ink transition-colors">เกี่ยวกับโปรเจกต์</a></li>
+                <li><a href="#episodes" class="px-3.5 py-2 rounded-full hover:bg-anime-blueSoft hover:text-sky-600 transition-colors">รายการ 6 EP</a></li>
+                <li><a href="#join" class="px-3.5 py-2 rounded-full hover:bg-anime-orangeSoft hover:text-orange-600 transition-colors">คุณสมบัติผู้ร่วมทีม</a></li>
+                <li><a href="#team" class="px-3.5 py-2 rounded-full hover:bg-anime-pinkSoft hover:text-anime-pink transition-colors">สมาชิก (7 คน)</a></li>
+            </ul>
+
+            <!-- Right Actions: Contact CTA + Mobile Hamburger -->
+            <div class="flex items-center gap-2">
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 bg-anime-pink hover:bg-pink-500 text-white font-display font-semibold text-sm px-5 py-2 rounded-full border-2 border-anime-ink shadow-anime-sm hover:-translate-y-0.5 active:translate-y-0 transition-all">
+                    <span>สมัครร่วมทีม</span>
+                    <span>💗</span>
+                </a>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobile-menu-btn" aria-label="เปิดเมนูนำทาง" class="lg:hidden p-2.5 rounded-full bg-anime-pinkSoft border-2 border-anime-ink text-anime-ink hover:bg-anime-yellow transition-colors">
+                    <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 bg-white border-[3px] border-anime-ink rounded-3xl shadow-anime p-4 pointer-events-auto">
+            <ul class="flex flex-col gap-2 font-display font-medium text-base">
+                <li><a href="#hero" class="mobile-nav-link block px-4 py-3 rounded-2xl hover:bg-anime-pinkSoft transition-colors">🏠 หน้าแรก</a></li>
+                <li><a href="#about" class="mobile-nav-link block px-4 py-3 rounded-2xl hover:bg-anime-yellowSoft transition-colors">✨ เกี่ยวกับโปรเจกต์</a></li>
+                <li><a href="#episodes" class="mobile-nav-link block px-4 py-3 rounded-2xl hover:bg-anime-blueSoft transition-colors">🎬 รูปแบบรายการ (6 EP)</a></li>
+                <li><a href="#join" class="mobile-nav-link block px-4 py-3 rounded-2xl hover:bg-anime-orangeSoft transition-colors">🔥 คุณสมบัติผู้เข้าร่วม</a></li>
+                <li><a href="#team" class="mobile-nav-link block px-4 py-3 rounded-2xl hover:bg-anime-pinkSoft transition-colors">👯 สมาชิกในทีม (7 คน)</a></li>
+                <li>
+                    <a href="#contact" class="mobile-nav-link block text-center mt-1 px-4 py-3 rounded-2xl bg-anime-pink text-white font-semibold border-2 border-anime-ink shadow-anime-sm">
+                        💌 ติดต่อสมัครเข้าร่วมทีม
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: HERO / INTRODUCTION                                        -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+        <!-- Floating Anime Background Sparkles -->
+        <div class="absolute top-24 left-6 sm:left-16 text-anime-pink text-3xl animate-sparkle pointer-events-none select-none">✦</div>
+        <div class="absolute top-40 right-8 sm:right-20 text-anime-yellow text-4xl animate-float pointer-events-none select-none">★</div>
+        <div class="absolute bottom-20 left-10 text-anime-blue text-3xl animate-float-reverse pointer-events-none select-none">✿</div>
+        <div class="absolute top-1/2 right-6 text-anime-orange text-2xl animate-sparkle pointer-events-none select-none">✦</div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            <!-- Left Column: Show Title & Catchphrase -->
+            <div class="lg:col-span-6 text-center lg:text-left relative z-10">
+                <div class="inline-flex items-center gap-2 bg-anime-yellow border-2 border-anime-ink rounded-full px-4 py-1.5 shadow-anime-sm mb-5 animate-float">
+                    <span class="w-2.5 h-2.5 rounded-full bg-anime-pink animate-ping"></span>
+                    <span class="font-display font-semibold text-xs sm:text-sm text-anime-ink">NEW VARIETY VLOG • ONE DAY TRIP</span>
+                </div>
+
+                <p class="font-jp font-extrabold text-anime-pink text-sm sm:text-base tracking-[0.2em] mb-2">
+                    ドリームワールド・ブログ 2026
+                </p>
+
+                <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[3.75rem] leading-[1.12] text-anime-ink mb-5 drop-shadow-[3px_3px_0px_#FFFFFF]">
+                    <span class="text-anime-pink">DREAM WORLD</span><br>
+                    <span class="inline-block bg-white px-4 py-1 mt-2 rounded-2xl border-[3px] border-anime-ink shadow-anime-yellow -rotate-1">
+                        VLOG PROJECT! 🎢
+                    </span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-anime-ink/90 leading-relaxed mb-8 bg-white/85 backdrop-blur-sm border-2 border-anime-pinkLight rounded-3xl p-4 sm:p-5 shadow-sm">
+                    เตรียมตัวให้พร้อม! พาเที่ยวและตะลุยสวนสนุก <strong class="text-anime-pink font-semibold">Dream World แบบ One Day Trip เต็มวัน</strong> 
+                    ในรูปแบบ <span class="bg-anime-yellowSoft px-2 py-0.5 rounded-lg font-medium">Travel Vlog ผสมวาไรตี้ & เรียลลิตี้</span> 
+                    จัดเต็มความสนุก สดใส พลังงานล้น และช่วงสัมภาษณ์สุดฮาสไตล์ <strong class="text-anime-orange">The Face Thailand!</strong> ✨
+                </p>
+
+                <!-- Hero CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                    <a href="#about" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-anime-pink hover:bg-pink-500 text-white font-display font-semibold text-base sm:text-lg px-7 py-3.5 rounded-full border-[3px] border-anime-ink shadow-anime hover:-translate-y-1 active:translate-y-0 transition-all">
+                        <span>ดูรายละเอียดโปรเจกต์</span>
+                        <span>✨</span>
+                    </a>
+                    <a href="#team" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-anime-yellow hover:bg-yellow-300 text-anime-ink font-display font-semibold text-base sm:text-lg px-7 py-3.5 rounded-full border-[3px] border-anime-ink shadow-anime hover:-translate-y-1 active:translate-y-0 transition-all">
+                        <span>ทำความรู้จักทีมงาน (7 คน)</span>
+                        <span>👯‍♀️</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats Badges -->
+                <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-sm font-display">
+                    <span class="bg-white border-2 border-anime-ink rounded-2xl px-3.5 py-1.5 shadow-anime-sm">🎬 ทั้งหมด <strong class="text-anime-pink">6 EP</strong></span>
+                    <span class="bg-white border-2 border-anime-ink rounded-2xl px-3.5 py-1.5 shadow-anime-sm">👥 สมาชิก <strong class="text-anime-blue">7 คน</strong></span>
+                    <span class="bg-white border-2 border-anime-ink rounded-2xl px-3.5 py-1.5 shadow-anime-sm">💖 เปิดรับเพื่อนร่วมทีม!</span>
+                </div>
+            </div>
+
+            <!-- Right Column: Large Kawaii Anime Park Cover Frame -->
+            <div class="lg:col-span-6 relative">
+                <div class="relative bg-white border-[4px] border-anime-ink rounded-[2.25rem] p-3 sm:p-4 shadow-anime-lg rotate-1 hover:rotate-0 transition-transform duration-500">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-anime-blue text-white font-display font-bold text-xs sm:text-sm px-5 py-1 rounded-full border-2 border-anime-ink shadow-anime-sm z-20 whitespace-nowrap">
+                        🎥 ON AIR SOON • DREAM WORLD THAILAND
+                    </div>
+
+                    <div class="relative rounded-[1.6rem] overflow-hidden border-[3px] border-anime-ink bg-gradient-to-b from-sky-200 via-pink-100 to-yellow-100 aspect-[4/3]">
+                        <!-- Custom Cover Photo Layer -->
+                        <img id="hero-custom-cover" src="" alt="ภาพปกโปรเจกต์ DREAM WORLD VLOG" class="hidden w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('hero-default-svg').classList.remove('hidden');">
+
+                        <!-- Default Kawaii Japanese Anime Dream World Illustration -->
+                        <svg id="hero-default-svg" viewBox="0 0 600 450" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#8CE0FF"/>
+                                    <stop offset="52%" stop-color="#FFD1E8"/>
+                                    <stop offset="100%" stop-color="#FFF2B2"/>
+                                </linearGradient>
+                                <linearGradient id="castlePink" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#FF8EC3"/>
+                                    <stop offset="100%" stop-color="#FF4D94"/>
+                                </linearGradient>
+                                <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#FF9CC8"/>
+                                    <stop offset="100%" stop-color="#FF66A8"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="600" height="450" fill="url(#skyGrad)"/>
+                            <g opacity="0.25" fill="#FFFFFF">
+                                <polygon points="300,190 220,0 280,0"/>
+                                <polygon points="300,190 360,0 430,0"/>
+                                <polygon points="300,190 520,0 600,60"/>
+                                <polygon points="300,190 0,70 80,0"/>
+                            </g>
+                            <g fill="#FFFFFF" stroke="#4A154B" stroke-width="3">
+                                <path d="M55,115 C55,95 80,85 95,98 C105,78 140,80 146,102 C164,102 172,120 158,132 L68,132 C50,132 45,120 55,115 Z"/>
+                                <path d="M430,85 C430,68 452,60 465,70 C476,52 508,55 513,75 C530,75 536,92 522,102 L442,102 C425,102 422,90 430,85 Z"/>
+                            </g>
+                            <path d="M90,320 A210,210 0 0,1 510,320" fill="none" stroke="#FF4D94" stroke-width="14" opacity="0.8"/>
+                            <path d="M104,320 A196,196 0 0,1 496,320" fill="none" stroke="#FF8A3D" stroke-width="14" opacity="0.8"/>
+                            <path d="M118,320 A182,182 0 0,1 482,320" fill="none" stroke="#FFD43B" stroke-width="14" opacity="0.85"/>
+                            <path d="M132,320 A168,168 0 0,1 468,320" fill="none" stroke="#38BDF8" stroke-width="14" opacity="0.8"/>
+                            <!-- Ferris Wheel -->
+                            <g transform="translate(135, 225)">
+                                <line x1="0" y1="0" x2="-45" y2="125" stroke="#4A154B" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="0" y1="0" x2="45" y2="125" stroke="#4A154B" stroke-width="6" stroke-linecap="round"/>
+                                <g class="origin-center animate-spin-slow">
+                                    <circle cx="0" cy="0" r="78" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+                                    <circle cx="0" cy="0" r="78" fill="none" stroke="#4A154B" stroke-width="3"/>
+                                    <circle cx="0" cy="0" r="52" fill="none" stroke="#FF85B8" stroke-width="3"/>
+                                    <line x1="-78" y1="0" x2="78" y2="0" stroke="#4A154B" stroke-width="2.5"/>
+                                    <line x1="0" y1="-78" x2="0" y2="78" stroke="#4A154B" stroke-width="2.5"/>
+                                    <line x1="-55" y1="-55" x2="55" y2="55" stroke="#4A154B" stroke-width="2.5"/>
+                                    <line x1="55" y1="-55" x2="-55" y2="55" stroke="#4A154B" stroke-width="2.5"/>
+                                    <circle cx="0" cy="-78" r="11" fill="#FFD43B" stroke="#4A154B" stroke-width="3"/>
+                                    <circle cx="78" cy="0" r="11" fill="#38BDF8" stroke="#4A154B" stroke-width="3"/>
+                                    <circle cx="0" cy="78" r="11" fill="#FF8A3D" stroke="#4A154B" stroke-width="3"/>
+                                    <circle cx="-78" cy="0" r="11" fill="#FF4D94" stroke="#4A154B" stroke-width="3"/>
+                                    <circle cx="55" cy="-55" r="10" fill="#FF4D94" stroke="#4A154B" stroke-width="3"/>
+                                    <circle cx="55" cy="55" r="10" fill="#FFD43B" stroke="#4A154B" stroke-width="3"/>
+                                    <circle cx="-55" cy="55" r="10" fill="#38BDF8" stroke="#4A154B" stroke-width="3"/>
+                                    <circle cx="-55" cy="-55" r="10" fill="#FF8A3D" stroke="#4A154B" stroke-width="3"/>
+                                </g>
+                                <circle cx="0" cy="0" r="14" fill="#FF4D94" stroke="#4A154B" stroke-width="3"/>
+                            </g>
+                            <!-- Roller Coaster Track -->
+                            <path d="M360,340 Q420,160 475,245 T595,180" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+                            <path d="M360,340 Q420,160 475,245 T595,180" fill="none" stroke="#FF8A3D" stroke-width="5" stroke-dasharray="10,6"/>
+                            <line x1="422" y1="225" x2="422" y2="355" stroke="#4A154B" stroke-width="3"/>
+                            <line x1="490" y1="248" x2="490" y2="355" stroke="#4A154B" stroke-width="3"/>
+                            <line x1="555" y1="205" x2="555" y2="355" stroke="#4A154B" stroke-width="3"/>
+                            <!-- Dream Fantasy Castle -->
+                            <g transform="translate(230, 145)">
+                                <rect x="12" y="90" width="38" height="125" rx="6" fill="#FFFFFF" stroke="#4A154B" stroke-width="3.5"/>
+                                <polygon points="4,92 31,32 58,92" fill="#38BDF8" stroke="#4A154B" stroke-width="3.5"/>
+                                <rect x="130" y="90" width="38" height="125" rx="6" fill="#FFFFFF" stroke="#4A154B" stroke-width="3.5"/>
+                                <polygon points="122,92 149,32 176,92" fill="#FFD43B" stroke="#4A154B" stroke-width="3.5"/>
+                                <rect x="42" y="65" width="96" height="150" rx="8" fill="#FFF0F7" stroke="#4A154B" stroke-width="3.5"/>
+                                <polygon points="56,65 90,-10 124,65" fill="url(#castlePink)" stroke="#4A154B" stroke-width="3.5"/>
+                                <line x1="90" y1="-10" x2="90" y2="-34" stroke="#4A154B" stroke-width="3"/>
+                                <polygon points="90,-34 118,-25 90,-16" fill="#FFD43B" stroke="#4A154B" stroke-width="2.5"/>
+                                <path d="M68,215 L68,162 A22,22 0 0,1 112,162 L112,215 Z" fill="#FF4D94" stroke="#4A154B" stroke-width="3.5"/>
+                                <circle cx="90" cy="108" r="14" fill="#FFD43B" stroke="#4A154B" stroke-width="3"/>
+                                <text x="90" y="114" text-anchor="middle" font-size="14">💖</text>
+                            </g>
+                            <!-- Hills & Balloons -->
+                            <path d="M0,355 Q160,310 315,350 T600,335 L600,450 L0,450 Z" fill="url(#hillGrad)" stroke="#4A154B" stroke-width="3.5"/>
+                            <path d="M0,390 Q200,350 420,395 T600,375 L600,450 L0,450 Z" fill="#FFE4F0" stroke="#4A154B" stroke-width="3"/>
+                            <g>
+                                <circle cx="495" cy="145" r="18" fill="#FF4D94" stroke="#4A154B" stroke-width="3"/>
+                                <circle cx="522" cy="160" r="15" fill="#FFD43B" stroke="#4A154B" stroke-width="3"/>
+                                <circle cx="478" cy="170" r="14" fill="#38BDF8" stroke="#4A154B" stroke-width="3"/>
+                                <path d="M495,163 Q498,200 488,225" fill="none" stroke="#4A154B" stroke-width="2"/>
+                                <path d="M522,175 Q510,205 495,225" fill="none" stroke="#4A154B" stroke-width="2"/>
+                            </g>
+                            <g transform="translate(80, 385)">
+                                <rect width="440" height="46" rx="23" fill="#FFFFFF" stroke="#4A154B" stroke-width="3.5"/>
+                                <text x="220" y="29" text-anchor="middle" font-family="Mitr, sans-serif" font-weight="700" font-size="18" fill="#4A154B">
+                                    ✨ ตะลุยความสนุกเต็มวัน • DREAM WORLD VLOG ✨
+                                </text>
+                            </g>
+                        </svg>
+
+                        <!-- Quick Button to Upload/Change Cover Image -->
+                        <button onclick="openCoverModal()" class="absolute bottom-3 right-3 bg-white/95 hover:bg-anime-yellow text-anime-ink text-xs font-display font-semibold px-3.5 py-2 rounded-full border-2 border-anime-ink shadow-anime-sm transition-all flex items-center gap-1.5">
+                            <span>🖼️</span>
+                            <span>เปลี่ยนภาพปก</span>
+                        </button>
+                    </div>
+
+                    <!-- Floating Kawaii Badges -->
+                    <div class="hidden sm:flex items-center gap-1.5 absolute -bottom-5 -left-5 bg-anime-orange text-white font-display font-bold text-sm px-4 py-2 rounded-2xl border-[3px] border-anime-ink shadow-anime -rotate-6 animate-float-reverse">
+                        <span>🎢</span>
+                        <span>ONE DAY TRIP!</span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-1.5 absolute -top-5 -right-4 bg-anime-yellow text-anime-ink font-display font-bold text-sm px-4 py-2 rounded-2xl border-[3px] border-anime-ink shadow-anime rotate-6 animate-float">
+                        <span>🎤</span>
+                        <span>THE FACE STYLE!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ANIME VARIETY MARQUEE RIBBON                                          -->
+    <!-- ===================================================================== -->
+    <div class="bg-anime-pink border-y-[3px] border-anime-ink py-3 overflow-hidden select-none">
+        <div class="flex whitespace-nowrap animate-marquee font-display font-bold text-white text-sm sm:text-base tracking-wider">
+            <span class="mx-6">✨ DREAM WORLD VLOG</span>
+            <span class="mx-6 text-anime-yellow">★ ONE DAY TRIP ตะลุยสวนสนุก</span>
+            <span class="mx-6">🎬 SHORT FORM 3 EP + LONG FORM 3 EP</span>
+            <span class="mx-6 text-anime-yellow">★ สัมภาษณ์สไตล์ THE FACE THAILAND</span>
+            <span class="mx-6">💗 เปิดรับสมาชิกสายลุย • สายถ่ายทำ • สายเอนเตอร์เทน</span>
+            <span class="mx-6">✨ DREAM WORLD VLOG</span>
+            <span class="mx-6 text-anime-yellow">★ ONE DAY TRIP ตะลุยสวนสนุก</span>
+            <span class="mx-6">🎬 SHORT FORM 3 EP + LONG FORM 3 EP</span>
+            <span class="mx-6 text-anime-yellow">★ สัมภาษณ์สไตล์ THE FACE THAILAND</span>
+            <span class="mx-6">💗 เปิดรับสมาชิกสายลุย • สายถ่ายทำ • สายเอนเตอร์เทน</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: ABOUT PROJECT                                              -->
+    <!-- ===================================================================== -->
+    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="inline-block font-jp font-extrabold text-xs sm:text-sm tracking-[0.2em] text-anime-pink bg-white border-2 border-anime-ink rounded-full px-4 py-1 shadow-anime-sm mb-3">
+                    プロジェクトについて • ABOUT PROJECT
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-anime-ink">
+                    รู้จักกับ <span class="text-anime-pink underline decoration-anime-yellow decoration-4 underline-offset-4">DREAM WORLD VLOG</span>
+                </h2>
+                <p class="mt-3 text-anime-ink/80 max-w-2xl mx-auto text-sm sm:text-base">
+                    รายการพาเที่ยวสวนสนุกที่ไม่ได้มีแค่เดินเล่นธรรมดา แต่จัดเต็มความสนุกแบบรายการวาไรตี้และเรียลลิตี้สุดป่วน!
+                </p>
+            </div>
+
+            <!-- 3 Concept Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white border-[3px] border-anime-ink rounded-3xl p-6 shadow-anime-pink hover:-translate-y-1.5 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-anime-pinkSoft border-2 border-anime-ink flex items-center justify-center text-3xl mb-4 shadow-anime-sm">🎡</div>
+                    <span class="font-display text-xs font-bold uppercase tracking-wider text-anime-pink">01 • Concept</span>
+                    <h3 class="font-display font-bold text-xl text-anime-ink mt-1 mb-2.5">แนวคิด One Day Trip</h3>
+                    <p class="text-sm sm:text-base text-anime-ink/80 leading-relaxed">
+                        พาเที่ยวและตะลุยสวนสนุก <strong class="text-anime-pink">Dream World แบบเต็มวัน!</strong> ตั้งแต่เช้าจรดเย็น ลุยครบทั้งเครื่องเล่นสุดหวาดเสียว โซนแฟนตาซี และมุมถ่ายรูปสุดคิวท์ เก็บทุกโมเมนต์ประทับใจแบบไม่มีกั๊ก
+                    </p>
+                </div>
+
+                <div class="bg-white border-[3px] border-anime-ink rounded-3xl p-6 shadow-anime-yellow hover:-translate-y-1.5 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-anime-yellowSoft border-2 border-anime-ink flex items-center justify-center text-3xl mb-4 shadow-anime-sm">🎯</div>
+                    <span class="font-display text-xs font-bold uppercase tracking-wider text-amber-600">02 • Objective</span>
+                    <h3 class="font-display font-bold text-xl text-anime-ink mt-1 mb-2.5">วัตถุประสงค์โปรเจกต์</h3>
+                    <p class="text-sm sm:text-base text-anime-ink/80 leading-relaxed">
+                        สร้างสรรค์รายการท่องเที่ยวที่ดูสนุก เข้าถึงง่าย เต็มไปด้วยพลังบวก พร้อมชวนเพื่อนๆ ที่มีใจรักการทำคอนเทนต์มาร่วมถ่ายทอดเรื่องราวและสร้างผลงาน Vlog สุดมันส์ไปด้วยกัน
+                    </p>
+                </div>
+
+                <div class="bg-white border-[3px] border-anime-ink rounded-3xl p-6 shadow-anime-blue hover:-translate-y-1.5 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-anime-blueSoft border-2 border-anime-ink flex items-center justify-center text-3xl mb-4 shadow-anime-sm">🎬</div>
+                    <span class="font-display text-xs font-bold uppercase tracking-wider text-sky-600">03 • Format & Mood</span>
+                    <h3 class="font-display font-bold text-xl text-anime-ink mt-1 mb-2.5">วาไรตี้ x เรียลลิตี้สุดสดใส</h3>
+                    <p class="text-sm sm:text-base text-anime-ink/80 leading-relaxed">
+                        รูปแบบ <strong class="text-sky-600">Travel Vlog ผสมวาไรตี้และเรียลลิตี้</strong> บรรยากาศสนุกสนาน สดใส เป็นกันเอง มีพลัง และไม่เป็นทางการจนเกินไป เน้นรีแอคชันจริง ฮาจริง!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Highlight Feature: The Face Thailand Style Interview -->
+            <div class="relative bg-gradient-to-br from-anime-pink via-pink-500 to-anime-orange border-[4px] border-anime-ink rounded-[2rem] p-6 sm:p-10 shadow-anime-lg text-white overflow-hidden">
+                <div class="absolute inset-0 bg-polka-white bg-polka opacity-20 pointer-events-none"></div>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2 bg-anime-yellow text-anime-ink font-display font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-anime-ink shadow-anime-sm mb-4">
+                            <span>🔥</span>
+                            <span>HIGHLIGHT จุดเด่นประจำรายการ!</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl sm:text-4xl mb-4 leading-snug drop-shadow-[2px_2px_0px_#4A154B]">
+                            ช่วงสัมภาษณ์ห้องดำสไตล์<br>
+                            <span class="text-anime-yellow">THE FACE THAILAND!</span> 🎤✨
+                        </h3>
+                        <p class="text-white/95 text-sm sm:text-base leading-relaxed mb-5">
+                            ความพิเศษที่ทำให้ Vlog ของเราไม่เหมือนใคร! ระหว่างและหลังการตะลุยภารกิจในสวนสนุก จะมีช่วงสัมภาษณ์เจาะลึกแบบ <strong>Master และลูกทีม</strong> 
+                            ให้สมาชิกแต่ละคนได้มาเล่าเหตุการณ์สุดป่วน แสดงความคิดเห็น เมาท์เพื่อนแบบขำๆ หรือเปิดใจความรู้สึกหลังเล่นเครื่องเล่นสุดเสียวแบบสนุกสนาน ตลก และเป็นธรรมชาติ!
+                        </p>
+                        <div class="flex flex-wrap gap-2.5 font-display text-xs sm:text-sm">
+                            <span class="bg-white/20 backdrop-blur-sm border-2 border-white/70 rounded-full px-3.5 py-1.5">👑 สัมภาษณ์ Master</span>
+                            <span class="bg-white/20 backdrop-blur-sm border-2 border-white/70 rounded-full px-3.5 py-1.5">🌟 สัมภาษณ์ลูกทีม</span>
+                            <span class="bg-white/20 backdrop-blur-sm border-2 border-white/70 rounded-full px-3.5 py-1.5">😂 รีแอคชันฮาเป็นธรรมชาติ</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-3.5">
+                        <div class="bg-white text-anime-ink border-[3px] border-anime-ink rounded-3xl rounded-tl-sm p-4 shadow-anime">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="bg-anime-yellow border-2 border-anime-ink text-xs font-display font-bold px-2.5 py-0.5 rounded-full">👑 MASTER</span>
+                                <span class="text-xs text-anime-ink/60 font-medium">Confessional Cam • REC 🔴</span>
+                            </div>
+                            <p class="text-sm font-medium leading-relaxed">
+                                "คือตอนแรกบอกเลยว่าทีมเราพร้อมมาก! แต่พอเดินผ่านไวกิ้งส์เท่านั้นแหละ... ลูกทีมหายไปครึ่งทีมเลยค่ะแม่! 😂🎢"
+                            </p>
+                        </div>
+                        <div class="bg-anime-yellowSoft text-anime-ink border-[3px] border-anime-ink rounded-3xl rounded-tr-sm p-4 shadow-anime ml-4 sm:ml-8">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="bg-anime-blue text-white border-2 border-anime-ink text-xs font-display font-bold px-2.5 py-0.5 rounded-full">✨ ลูกทีม</span>
+                                <span class="text-xs text-anime-ink/60 font-medium">Interview Room</span>
+                            </div>
+                            <p class="text-sm font-medium leading-relaxed">
+                                "ไม่ได้หนีนะ! แค่แวะซื้อไอติมเติมพลังก่อนขึ้นรถไฟเหาะเฉยๆ จริงจริ๊งงง! 🍦💖"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: VIDEO FORMAT (6 EPISODES)                                  -->
+    <!-- ===================================================================== -->
+    <section id="episodes" class="py-16 sm:py-24 px-4 sm:px-6 bg-white/70 border-y-[3px] border-anime-ink/15">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="inline-block font-jp font-extrabold text-xs sm:text-sm tracking-[0.2em] text-sky-600 bg-anime-blueSoft border-2 border-anime-ink rounded-full px-4 py-1 shadow-anime-sm mb-3">
+                    エピソード一覧 • VIDEO FORMAT
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-anime-ink">
+                    รูปแบบคอนเทนต์ <span class="text-anime-pink">ทั้งหมด 6 EP</span> 🎬
+                </h2>
+                <p class="mt-3 text-anime-ink/80 max-w-2xl mx-auto text-sm sm:text-base">
+                    แบ่งเป็น <strong class="text-anime-orange">Short Form 3 EP</strong> (ไฮไลต์ความสนุกกระชับฉับไว) และ <strong class="text-sky-600">Long Form 3 EP</strong> (รายการพาเที่ยวเต็มอิ่มพร้อมบทสัมภาษณ์)
+                    <br class="hidden sm:inline"> สามารถกดปุ่มแก้ไขเพื่อใส่ภาพปกและลิงก์วิดีโอในอนาคตได้ทันที!
+                </p>
+
+                <!-- Filter Tabs -->
+                <div class="mt-7 inline-flex flex-wrap justify-center gap-2 bg-white border-[3px] border-anime-ink rounded-full p-1.5 shadow-anime-sm">
+                    <button onclick="filterEpisodes('all')" id="tab-all" class="ep-tab-btn px-5 py-2 rounded-full font-display font-semibold text-sm bg-anime-pink text-white border-2 border-anime-ink transition-all">
+                        ทั้งหมด (6 EP)
+                    </button>
+                    <button onclick="filterEpisodes('short')" id="tab-short" class="ep-tab-btn px-5 py-2 rounded-full font-display font-semibold text-sm text-anime-ink hover:bg-anime-orangeSoft border-2 border-transparent transition-all">
+                        ⚡ Short Form (3 EP)
+                    </button>
+                    <button onclick="filterEpisodes('long')" id="tab-long" class="ep-tab-btn px-5 py-2 rounded-full font-display font-semibold text-sm text-anime-ink hover:bg-anime-blueSoft border-2 border-transparent transition-all">
+                        📺 Long Form (3 EP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Short Form Block (3 EP) -->
+            <div id="short-form-block" class="mb-14">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-anime-orange text-white font-display font-bold text-sm px-4 py-1.5 rounded-full border-2 border-anime-ink shadow-anime-sm">
+                            ⚡ SHORT FORM • 3 EP
+                        </span>
+                        <p class="text-sm sm:text-base font-medium text-anime-ink/80">คลิปสั้น เน้นไฮไลต์ ความสนุก และกิจกรรมสุดมันส์</p>
+                    </div>
+                </div>
+                <div id="short-episodes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- Long Form Block (3 EP) -->
+            <div id="long-form-block">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-anime-blue text-white font-display font-bold text-sm px-4 py-1.5 rounded-full border-2 border-anime-ink shadow-anime-sm">
+                            📺 LONG FORM • 3 EP
+                        </span>
+                        <p class="text-sm sm:text-base font-medium text-anime-ink/80">คลิปยาวแบบรายการพาเที่ยว มีเนื้อหาและบทสัมภาษณ์จัดเต็ม</p>
+                    </div>
+                </div>
+                <div id="long-episodes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: JOIN OUR TEAM                                              -->
+    <!-- ===================================================================== -->
+    <section id="join" class="py-16 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-anime-pinkSoft/70 via-anime-yellowSoft/40 to-anime-cream border-b-[3px] border-anime-ink/15">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="inline-block font-jp font-extrabold text-xs sm:text-sm tracking-[0.2em] text-orange-600 bg-anime-orangeSoft border-2 border-anime-ink rounded-full px-4 py-1 shadow-anime-sm mb-3">
+                    メンバー募集 • JOIN OUR TEAM
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-anime-ink">
+                    ตามหาเพื่อนร่วมทีม <span class="text-anime-orange">3 สายสุดจี๊ด!</span> 🔥
+                </h2>
+                <p class="mt-3 text-anime-ink/80 max-w-2xl mx-auto text-sm sm:text-base">
+                    มาร่วมสร้างความทรงจำและผลงาน Vlog สุดปังด้วยกัน เช็กเลยว่าคุณคือสายไหน!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mb-10">
+                <!-- Role 1: สายลุย -->
+                <div class="group bg-white border-[3px] border-anime-ink rounded-[2rem] p-7 shadow-anime-orange hover:-translate-y-2 transition-all relative overflow-hidden">
+                    <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-anime-orangeSoft group-hover:scale-125 transition-transform"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-anime-orange text-white border-[3px] border-anime-ink flex items-center justify-center text-3xl shadow-anime-sm mb-5">⚡</div>
+                        <span class="inline-block bg-anime-orangeSoft text-orange-700 font-display font-bold text-xs px-3 py-1 rounded-full border border-orange-300 mb-2">TYPE 01 • ACTIVE ENERGY</span>
+                        <h3 class="font-display font-bold text-2xl text-anime-ink mb-3">สายลุย</h3>
+                        <p class="text-anime-ink/85 text-sm sm:text-base leading-relaxed">
+                            มีพลังงาน พร้อมทำกิจกรรม <strong>ไม่อ่อม ไม่หมดไฟง่าย</strong> ลุยได้ทุกโซน สนุกไปกับเครื่องเล่นและภารกิจตลอดทั้งวัน!
+                        </p>
+                        <div class="mt-5 pt-4 border-t-2 border-dashed border-anime-orangeSoft flex flex-wrap gap-2 text-xs font-display font-medium text-orange-700">
+                            <span class="bg-anime-orangeSoft px-2.5 py-1 rounded-full">#พลังเหลือล้น</span>
+                            <span class="bg-anime-orangeSoft px-2.5 py-1 rounded-full">#พร้อมลุยทุกด่าน</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Role 2: สายถ่ายทำ -->
+                <div class="group bg-white border-[3px] border-anime-ink rounded-[2rem] p-7 shadow-anime-blue hover:-translate-y-2 transition-all relative overflow-hidden">
+                    <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-anime-blueSoft group-hover:scale-125 transition-transform"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-anime-blue text-white border-[3px] border-anime-ink flex items-center justify-center text-3xl shadow-anime-sm mb-5">📸</div>
+                        <span class="inline-block bg-anime-blueSoft text-sky-700 font-display font-bold text-xs px-3 py-1 rounded-full border border-sky-300 mb-2">TYPE 02 • CREATIVE CAM</span>
+                        <h3 class="font-display font-bold text-2xl text-anime-ink mb-3">สายถ่ายทำ</h3>
+                        <p class="text-anime-ink/85 text-sm sm:text-base leading-relaxed">
+                            มีความรู้ด้านการถ่ายภาพและวิดีโอ <strong>เข้าใจมุมกล้อง การจัดเฟรม และการเลือกช็อต</strong> ช่วยเก็บภาพสวยๆ และโมเมนต์สำคัญได้ปัง!
+                        </p>
+                        <div class="mt-5 pt-4 border-t-2 border-dashed border-anime-blueSoft flex flex-wrap gap-2 text-xs font-display font-medium text-sky-700">
+                            <span class="bg-anime-blueSoft px-2.5 py-1 rounded-full">#จัดเฟรมเป๊ะ</span>
+                            <span class="bg-anime-blueSoft px-2.5 py-1 rounded-full">#มุมกล้องดี</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Role 3: สายเอนเตอร์เทน -->
+                <div class="group bg-white border-[3px] border-anime-ink rounded-[2rem] p-7 shadow-anime-pink hover:-translate-y-2 transition-all relative overflow-hidden">
+                    <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-anime-pinkSoft group-hover:scale-125 transition-transform"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-anime-pink text-white border-[3px] border-anime-ink flex items-center justify-center text-3xl shadow-anime-sm mb-5">🎤</div>
+                        <span class="inline-block bg-anime-pinkSoft text-anime-pink font-display font-bold text-xs px-3 py-1 rounded-full border border-pink-300 mb-2">TYPE 03 • MOOD MAKER</span>
+                        <h3 class="font-display font-bold text-2xl text-anime-ink mb-3">สายเอนเตอร์เทน</h3>
+                        <p class="text-anime-ink/85 text-sm sm:text-base leading-relaxed">
+                            <strong>พูดเก่ง กล้าออกกล้อง เฟรนลี่ เป็นธรรมชาติ ไม่เขินอาย</strong> ชวนคุยสนุก เติมสีสันและเสียงหัวเราะให้รายการมีชีวิตชีวา!
+                        </p>
+                        <div class="mt-5 pt-4 border-t-2 border-dashed border-anime-pinkSoft flex flex-wrap gap-2 text-xs font-display font-medium text-anime-pink">
+                            <span class="bg-anime-pinkSoft px-2.5 py-1 rounded-full">#กล้าออกกล้อง</span>
+                            <span class="bg-anime-pinkSoft px-2.5 py-1 rounded-full">#เฟรนลี่สุดๆ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warm Welcome Banner -->
+            <div class="max-w-3xl mx-auto bg-white border-[3px] border-anime-ink rounded-[2rem] p-6 sm:p-8 shadow-anime-yellow text-center relative">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-anime-pinkSoft border-2 border-anime-ink text-2xl -mt-12 mb-3 shadow-anime-sm">💌</div>
+                <p class="font-display font-semibold text-xl sm:text-2xl text-anime-ink leading-relaxed">
+                    "คนในทีมทุกคนเป็นกันเอง ไม่ต้องกังวลเรื่องการเข้ากับสมาชิกใหม่ 💗"
+                </p>
+                <p class="mt-2 text-sm text-anime-ink/70">
+                    มาจอยกันได้เลย! บรรยากาศการทำงานสนุก สบายใจ เหมือนไปเที่ยวกับแก๊งเพื่อนสนิท
+                </p>
+                <a href="#contact" class="mt-5 inline-flex items-center gap-2 bg-anime-pink hover:bg-pink-500 text-white font-display font-semibold px-7 py-3 rounded-full border-[3px] border-anime-ink shadow-anime-sm hover:-translate-y-0.5 transition-all">
+                    <span>ทักมาสมัครเข้าร่วมทีมเลย!</span>
+                    <span>👇</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: OUR TEAM (7 MEMBERS)                                       -->
+    <!-- ===================================================================== -->
+    <section id="team" class="py-16 sm:py-24 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="inline-block font-jp font-extrabold text-xs sm:text-sm tracking-[0.2em] text-anime-pink bg-white border-2 border-anime-ink rounded-full px-4 py-1 shadow-anime-sm mb-3">
+                    メンバー紹介 • OUR TEAM
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-anime-ink">
+                    สมาชิกในทีม <span class="text-anime-pink">ทั้ง 7 คน</span> 👯‍♀️✨
+                </h2>
+                <p class="mt-3 text-anime-ink/80 max-w-2xl mx-auto text-sm sm:text-base">
+                    ทำความรู้จักกับเหล่าสมาชิกร่วมทริปสุดป่วน! กดปุ่ม <span class="font-semibold text-anime-pink">✏️ แก้ไขข้อมูล</span> บนการ์ดแต่ละคนเพื่อเพิ่มรูปภาพและกรอกความสามารถได้เลย
+                </p>
+            </div>
+
+            <!-- Team Grid (All 7 Members Rendered Here) -->
+            <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+            <!-- Reset Saved Customizations Control -->
+            <div class="mt-10 text-center">
+                <button onclick="openResetConfirm()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-display text-anime-ink/60 hover:text-anime-pink underline underline-offset-4 transition-colors">
+                    <span>↺</span>
+                    <span>รีเซ็ตข้อมูลสมาชิกและวิดีโอกลับเป็นค่าเริ่มต้น</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 6: CONTACT                                                    -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="inline-block font-jp font-extrabold text-xs sm:text-sm tracking-[0.2em] text-anime-pink bg-white border-2 border-anime-ink rounded-full px-4 py-1 shadow-anime-sm mb-3">
+                    お問い合わせ • CONTACT US
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-anime-ink">
+                    ช่องทางติดต่อ <span class="text-anime-pink">สมัครเข้าร่วมโปรเจกต์</span> 💌
+                </h2>
+                <p class="mt-3 text-anime-ink/80 max-w-xl mx-auto text-sm sm:text-base">
+                    สนใจเข้าร่วมเป็นส่วนหนึ่งของแก๊ง DREAM WORLD VLOG สามารถทักมาคุยหรือโทรสอบถามได้เลยทุกช่องทาง!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Contact 1: Phone -->
+                <div class="bg-white border-[3px] border-anime-ink rounded-[2rem] p-6 shadow-anime-yellow flex flex-col justify-between hover:-translate-y-1.5 transition-all">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-anime-yellow border-2 border-anime-ink flex items-center justify-center text-2xl shadow-anime-sm mb-4">📞</div>
+                        <span class="font-display text-xs font-bold uppercase tracking-wider text-amber-600">PHONE CALL</span>
+                        <h3 class="font-display font-bold text-xl text-anime-ink mt-1">เบอร์โทรศัพท์</h3>
+                        <p class="font-display font-bold text-2xl text-anime-pink mt-2 tracking-wide">063-167-9701</p>
+                        <p class="text-sm text-anime-ink/75 mt-1">ติดต่อ: <strong>ตั้มมี่</strong></p>
+                    </div>
+                    <div class="mt-6 flex gap-2">
+                        <a href="tel:0631679701" class="flex-1 text-center bg-anime-yellow hover:bg-yellow-300 text-anime-ink font-display font-semibold text-sm py-3 px-4 rounded-2xl border-2 border-anime-ink shadow-anime-sm transition-all">
+                            โทรออกเลย
+                        </a>
+                        <button onclick="copyText('0631679701', 'คัดลอกเบอร์โทร 0631679701 แล้ว! 📞')" class="bg-anime-cream hover:bg-anime-pinkSoft text-anime-ink font-display font-medium text-sm py-3 px-3.5 rounded-2xl border-2 border-anime-ink transition-colors" title="คัดลอกเบอร์โทร">
+                            📋
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contact 2: LINE -->
+                <div class="bg-white border-[3px] border-anime-ink rounded-[2rem] p-6 shadow-anime-pink flex flex-col justify-between hover:-translate-y-1.5 transition-all">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#06C755] text-white border-2 border-anime-ink flex items-center justify-center text-2xl shadow-anime-sm mb-4 font-display font-bold">💬</div>
+                        <span class="font-display text-xs font-bold uppercase tracking-wider text-emerald-600">LINE OFFICIAL / CHAT</span>
+                        <h3 class="font-display font-bold text-xl text-anime-ink mt-1">แอดไลน์ทักแชท</h3>
+                        <p class="font-display font-bold text-2xl text-[#06C755] mt-2">@sukuna.mkt</p>
+                        <p class="text-sm text-anime-ink/75 mt-1">กดปุ่มด้านล่างเพื่อเปิดแอป LINE ทันที</p>
+                    </div>
+                    <div class="mt-6 flex gap-2">
+                        <a href="https://line.me/ti/p/vSJbmqFRfq" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-[#06C755] hover:bg-emerald-500 text-white font-display font-semibold text-sm py-3 px-4 rounded-2xl border-2 border-anime-ink shadow-anime-sm transition-all">
+                            เปิด LINE ทันที ↗
+                        </a>
+                        <button onclick="copyText('@sukuna.mkt', 'คัดลอก LINE ID @sukuna.mkt แล้ว! 💚')" class="bg-anime-cream hover:bg-emerald-50 text-anime-ink font-display font-medium text-sm py-3 px-3.5 rounded-2xl border-2 border-anime-ink transition-colors" title="คัดลอก LINE ID">
+                            📋
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contact 3: Facebook -->
+                <div class="bg-white border-[3px] border-anime-ink rounded-[2rem] p-6 shadow-anime-blue flex flex-col justify-between hover:-translate-y-1.5 transition-all">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#1877F2] text-white border-2 border-anime-ink flex items-center justify-center text-2xl shadow-anime-sm mb-4 font-display font-bold">f</div>
+                        <span class="font-display text-xs font-bold uppercase tracking-wider text-blue-600">FACEBOOK</span>
+                        <h3 class="font-display font-bold text-xl text-anime-ink mt-1">ทักแชท Facebook</h3>
+                        <p class="font-display font-bold text-xl text-[#1877F2] mt-2">วรรณภา ไชยงาม</p>
+                        <p class="text-sm text-anime-ink/75 mt-1">กดปุ่มเพื่อไปยังหน้าโปรไฟล์โดยตรง</p>
+                    </div>
+                    <div class="mt-6">
+                        <a href="https://www.facebook.com/share/1Dxm6a9NPb/" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#1877F2] hover:bg-blue-600 text-white font-display font-semibold text-sm py-3 px-4 rounded-2xl border-2 border-anime-ink shadow-anime-sm transition-all">
+                            เปิด Facebook ทันที ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-anime-ink text-white pt-10 pb-8 px-4 sm:px-6 border-t-[4px] border-anime-pink">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <div class="font-display font-bold text-xl text-anime-yellow flex items-center justify-center sm:justify-start gap-2">
+                    <span>🎡</span>
+                    <span>DREAM WORLD VLOG</span>
+                </div>
+                <p class="text-xs sm:text-sm text-pink-200 mt-1">
+                    One Day Trip Travel Vlog x Variety & Reality Project ✨
+                </p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-display text-pink-100">
+                <a href="#hero" class="hover:text-anime-yellow transition-colors">หน้าแรก</a>
+                <a href="#about" class="hover:text-anime-yellow transition-colors">เกี่ยวกับโปรเจกต์</a>
+                <a href="#episodes" class="hover:text-anime-yellow transition-colors">รายการ 6 EP</a>
+                <a href="#join" class="hover:text-anime-yellow transition-colors">คุณสมบัติผู้ร่วมทีม</a>
+                <a href="#team" class="hover:text-anime-yellow transition-colors">สมาชิก (7 คน)</a>
+                <a href="#contact" class="hover:text-anime-yellow transition-colors">ติดต่อเรา</a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-6 pt-5 border-t border-white/15 text-center text-xs text-pink-200/75">
+            Made with 💗 for DREAM WORLD VLOG Team • สนุก สดใส เป็นกันเองไปด้วยกัน!
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE MODALS                                                    -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. Member Edit Modal -->
+    <div id="member-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-anime-ink/60 backdrop-blur-sm">
+        <div class="bg-white border-[4px] border-anime-ink rounded-[2rem] shadow-anime-lg w-full max-w-md max-h-[90vh] overflow-y-auto p-6 relative animate-pop-in">
+            <button onclick="closeModal('member-modal')" aria-label="ปิดหน้าต่าง" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-anime-pinkSoft border-2 border-anime-ink flex items-center justify-center font-bold hover:bg-anime-yellow transition-colors">✕</button>
+            <h3 class="font-display font-bold text-2xl text-anime-ink mb-1">✏️ แก้ไขข้อมูลสมาชิก</h3>
+            <p class="text-xs text-anime-ink/70 mb-5">เพิ่มรูปภาพ ชื่อ และความสามารถ ระบบจะบันทึกไว้ให้ทันที</p>
+
+            <form id="member-form" class="space-y-4">
+                <input type="hidden" id="edit-member-id">
+                <div>
+                    <label class="block font-display font-semibold text-sm mb-1">ชื่อสมาชิก</label>
+                    <input type="text" id="edit-member-name" required class="w-full px-4 py-2.5 rounded-2xl border-2 border-anime-ink focus:outline-none focus:ring-4 focus:ring-anime-pinkSoft text-sm">
+                </div>
+                <div>
+                    <label class="block font-display font-semibold text-sm mb-1">บทบาท / สไตล์ (ไม่บังคับ)</label>
+                    <input type="text" id="edit-member-role" placeholder="เช่น สายลุย, Master, ตากล้อง..." class="w-full px-4 py-2.5 rounded-2xl border-2 border-anime-ink focus:outline-none focus:ring-4 focus:ring-anime-pinkSoft text-sm">
+                </div>
+                <div>
+                    <label class="block font-display font-semibold text-sm mb-1">ความสามารถพิเศษ / จุดเด่น</label>
+                    <textarea id="edit-member-skill" rows="5" placeholder="กรอกความสามารถของสมาชิกคนนี้... (ขึ้นบรรทัดใหม่ด้วย - ได้)" class="w-full px-4 py-2.5 rounded-2xl border-2 border-anime-ink focus:outline-none focus:ring-4 focus:ring-anime-pinkSoft text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block font-display font-semibold text-sm mb-1">รูปภาพสมาชิก (อัปโหลดจากเครื่อง หรือวางลิงก์ URL)</label>
+                    <div class="flex flex-col gap-2">
+                        <label class="cursor-pointer inline-flex items-center justify-center gap-2 bg-anime-yellowSoft hover:bg-anime-yellow text-anime-ink font-display font-semibold text-xs py-2.5 px-4 rounded-2xl border-2 border-dashed border-anime-ink transition-colors">
+                            <span>📷 เลือกรูปภาพจากเครื่อง / อัลบั้ม</span>
+                            <input type="file" id="edit-member-file" accept="image/*" class="hidden">
+                        </label>
+                        <div id="edit-member-preview-wrap" class="hidden items-center gap-3 bg-anime-pinkSoft/50 p-2 rounded-2xl border border-anime-pinkLight">
+                            <img id="edit-member-preview" src="" alt="ตัวอย่างรูปภาพ" class="w-12 h-12 rounded-xl object-cover border-2 border-anime-ink">
+                            <span class="text-xs font-display text-anime-ink flex-1">เลือกรูปภาพแล้ว พร้อมบันทึก!</span>
+                            <button type="button" onclick="clearEditMemberImage()" class="text-xs text-anime-pink font-display font-semibold underline px-2">ลบรูป</button>
+                        </div>
+                        <input type="text" id="edit-member-image" placeholder="หรือวางลิงก์รูปภาพ URL (เว้นว่างเพื่อใช้อวตารอนิเมะ)" class="w-full px-4 py-2.5 rounded-2xl border-2 border-anime-ink focus:outline-none focus:ring-4 focus:ring-anime-pinkSoft text-sm">
+                    </div>
+                </div>
+                <div class="flex gap-2.5 pt-2">
+                    <button type="submit" class="flex-1 bg-anime-pink hover:bg-pink-500 text-white font-display font-semibold py-3 rounded-2xl border-2 border-anime-ink shadow-anime-sm transition-all">
+                        บันทึกข้อมูล 💗
+                    </button>
+                    <button type="button" onclick="closeModal('member-modal')" class="px-5 bg-anime-cream hover:bg-gray-100 font-display font-medium py-3 rounded-2xl border-2 border-anime-ink transition-colors">
+                        ยกเลิก
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Member Full Profile Detail Modal -->
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-anime-ink/65 backdrop-blur-sm">
+        <div class="bg-white border-[4px] border-anime-ink rounded-[2rem] shadow-anime-lg w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 relative animate-pop-in">
+            <button onclick="closeModal('profile-modal')" aria-label="ปิดหน้าต่างโปรไฟล์" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-anime-pinkSoft border-2 border-anime-ink flex items-center justify-center font-bold hover:bg-anime-yellow transition-colors z-10">✕</button>
+            <div id="profile-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- 3. Episode Edit / Add Video Modal -->
+    <div id="episode-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-anime-ink/60 backdrop-blur-sm">
+        <div class="bg-white border-[4px] border-anime-ink rounded-[2rem] shadow-anime-lg w-full max-w-md max-h-[90vh] overflow-y-auto p-6 relative animate-pop-in">
+            <button onclick="closeModal('episode-modal')" aria-label="ปิดหน้าต่าง" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-anime-blueSoft border-2 border-anime-ink flex items-center justify-center font-bold hover:bg-anime-yellow transition-colors">✕</button>
+            <h3 class="font-display font-bold text-2xl text-anime-ink mb-1">🎬 จัดการวิดีโอ & ภาพปก</h3>
+            <p id="edit-ep-badge" class="text-xs font-display font-semibold text-anime-pink mb-4"></p>
+
+            <form id="episode-form" class="space-y-4">
+                <input type="hidden" id="edit-ep-id">
+                <div>
+                    <label class="block font-display font-semibold text-sm mb-1">ชื่อตอน (Episode Title)</label>
+                    <input type="text" id="edit-ep-title" required class="w-full px-4 py-2.5 rounded-2xl border-2 border-anime-ink focus:outline-none focus:ring-4 focus:ring-anime-blueSoft text-sm">
+                </div>
+                <div>
+                    <label class="block font-display font-semibold text-sm mb-1">คำอธิบายสั้นๆ</label>
+                    <textarea id="edit-ep-desc" rows="2" class="w-full px-4 py-2.5 rounded-2xl border-2 border-anime-ink focus:outline-none focus:ring-4 focus:ring-anime-blueSoft text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block font-display font-semibold text-sm mb-1">ลิงก์ภาพปก (Thumbnail URL)</label>
+                    <input type="url" id="edit-ep-thumb" placeholder="https://example.com/thumbnail.jpg" class="w-full px-4 py-2.5 rounded-2xl border-2 border-anime-ink focus:outline-none focus:ring-4 focus:ring-anime-blueSoft text-sm">
+                </div>
+                <div>
+                    <label class="block font-display font-semibold text-sm mb-1">ลิงก์วิดีโอ (YouTube / TikTok / Drive URL)</label>
+                    <input type="url" id="edit-ep-video" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-4 py-2.5 rounded-2xl border-2 border-anime-ink focus:outline-none focus:ring-4 focus:ring-anime-blueSoft text-sm">
+                </div>
+                <div class="flex gap-2.5 pt-2">
+                    <button type="submit" class="flex-1 bg-anime-blue hover:bg-sky-500 text-white font-display font-semibold py-3 rounded-2xl border-2 border-anime-ink shadow-anime-sm transition-all">
+                        บันทึกตอนวิดีโอ ✨
+                    </button>
+                    <button type="button" onclick="closeModal('episode-modal')" class="px-5 bg-anime-cream hover:bg-gray-100 font-display font-medium py-3 rounded-2xl border-2 border-anime-ink transition-colors">
+                        ยกเลิก
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Video Preview / Player Modal -->
+    <div id="player-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-anime-ink/75 backdrop-blur-sm">
+        <div class="bg-white border-[4px] border-anime-ink rounded-[2rem] shadow-anime-lg w-full max-w-2xl p-5 sm:p-6 relative animate-pop-in">
+            <button onclick="closePlayerModal()" aria-label="ปิดหน้าต่างเล่นวิดีโอ" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-anime-pinkSoft border-2 border-anime-ink flex items-center justify-center font-bold hover:bg-anime-yellow transition-colors z-10">✕</button>
+            <div class="mb-3 pr-10">
+                <span id="player-badge" class="inline-block text-xs font-display font-bold px-3 py-1 rounded-full border-2 border-anime-ink mb-1.5"></span>
+                <h3 id="player-title" class="font-display font-bold text-xl sm:text-2xl text-anime-ink"></h3>
+            </div>
+            <div id="player-content" class="rounded-2xl overflow-hidden border-[3px] border-anime-ink bg-anime-pinkSoft/50 aspect-video flex flex-col items-center justify-center text-center p-6"></div>
+            <p id="player-desc" class="mt-3 text-sm text-anime-ink/80"></p>
+        </div>
+    </div>
+
+    <!-- 5. Hero Cover Image Editor Modal -->
+    <div id="cover-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-anime-ink/60 backdrop-blur-sm">
+        <div class="bg-white border-[4px] border-anime-ink rounded-[2rem] shadow-anime-lg w-full max-w-md p-6 relative animate-pop-in">
+            <button onclick="closeModal('cover-modal')" aria-label="ปิดหน้าต่าง" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-anime-pinkSoft border-2 border-anime-ink flex items-center justify-center font-bold hover:bg-anime-yellow transition-colors">✕</button>
+            <h3 class="font-display font-bold text-2xl text-anime-ink mb-1">🖼️ เปลี่ยนภาพปกโปรเจกต์</h3>
+            <p class="text-xs text-anime-ink/70 mb-4">เลือกรูปจากเครื่องหรือวางลิงก์รูปภาพสวนสนุก/ภาพรวมทีมของคุณ</p>
+            <form id="cover-form" class="space-y-4">
+                <label class="cursor-pointer w-full inline-flex items-center justify-center gap-2 bg-anime-yellowSoft hover:bg-anime-yellow text-anime-ink font-display font-semibold text-xs py-2.5 px-4 rounded-2xl border-2 border-dashed border-anime-ink transition-colors">
+                    <span>📷 เลือกรูปปกจากเครื่อง / อัลบั้ม</span>
+                    <input type="file" id="edit-cover-file" accept="image/*" class="hidden">
+                </label>
+                <input type="text" id="edit-cover-url" placeholder="หรือวางลิงก์รูปภาพ https://..." class="w-full px-4 py-2.5 rounded-2xl border-2 border-anime-ink focus:outline-none focus:ring-4 focus:ring-anime-pinkSoft text-sm">
+                <div class="flex gap-2.5">
+                    <button type="submit" class="flex-1 bg-anime-pink hover:bg-pink-500 text-white font-display font-semibold py-3 rounded-2xl border-2 border-anime-ink shadow-anime-sm">บันทึกภาพปก ✨</button>
+                    <button type="button" onclick="clearCoverImage()" class="px-4 bg-anime-yellow hover:bg-yellow-300 font-display font-semibold py-3 rounded-2xl border-2 border-anime-ink text-sm">ใช้ภาพอนิเมะ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. Reset Confirmation Modal -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-anime-ink/60 backdrop-blur-sm">
+        <div class="bg-white border-[4px] border-anime-ink rounded-[2rem] shadow-anime-lg w-full max-w-sm p-6 text-center animate-pop-in">
+            <div class="text-4xl mb-3">🔄</div>
+            <h3 class="font-display font-bold text-xl text-anime-ink mb-2">รีเซ็ตข้อมูลกลับค่าเริ่มต้น?</h3>
+            <p class="text-sm text-anime-ink/75 mb-5">ข้อมูลสมาชิก ภาพปก และวิดีโอที่คุณแก้ไขไว้ในเครื่องนี้จะกลับเป็นค่าเริ่มต้นของโปรเจกต์</p>
+            <div class="flex gap-3">
+                <button onclick="executeResetData()" class="flex-1 bg-anime-pink text-white font-display font-semibold py-2.5 rounded-2xl border-2 border-anime-ink shadow-anime-sm">ยืนยันรีเซ็ต</button>
+                <button onclick="closeModal('reset-modal')" class="flex-1 bg-anime-cream font-display font-medium py-2.5 rounded-2xl border-2 border-anime-ink">ยกเลิก</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2 bg-anime-ink text-white font-display text-sm px-5 py-3 rounded-full border-2 border-anime-yellow shadow-anime">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETE SELF-CONTAINED APPLICATION LOGIC                             -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * =====================================================================
+         * DEFAULT PROJECT DATA CONFIGURATION
+         * จัดเก็บข้อมูลรายการ 6 EP และสมาชิกทั้ง 7 คน (ตั้ม, พั้น, ครีม, เก็ท,
+         * การ์ตูน, กีต้าร์, สมาชิกคนที่ 7 รอเพิ่มข้อมูล)
+         * =====================================================================
+         */
+        const STORAGE_KEY = 'dream_world_vlog_data_v3';
+
+        const DEFAULT_DATA = {
+            heroCoverUrl: '',
+            episodes: [
+                // Short Form (3 EP)
+                {
+                    id: 'short-1',
+                    type: 'short',
+                    epNumber: 'SHORT EP.01',
+                    title: 'เปิดวาร์ป Dream World! ภารกิจแรกก็ป่วนแล้ว',
+                    desc: 'ไฮไลต์ความสนุกสุดจี๊ดตั้งแต่ก้าวแรกเข้าสวนสนุก พร้อมซีนเปิดตัวสมาชิกสุดปัง!',
+                    thumbUrl: '',
+                    videoUrl: '',
+                    accent: 'orange',
+                    emoji: '🎢'
+                },
+                {
+                    id: 'short-2',
+                    type: 'short',
+                    epNumber: 'SHORT EP.02',
+                    title: 'รวมช็อตกรี๊ดหลุด! ใครรอด ใครร่วง?',
+                    desc: 'คัดเน้นๆ โมเมนต์รีแอคชันสุดฮาบนเครื่องเล่นหวาดเสียว ไม่อ่อมแน่นอน!',
+                    thumbUrl: '',
+                    videoUrl: '',
+                    accent: 'pink',
+                    emoji: '⚡'
+                },
+                {
+                    id: 'short-3',
+                    type: 'short',
+                    epNumber: 'SHORT EP.03',
+                    title: 'ห้องดำสไตล์ The Face! เมาท์เพื่อนหลังเล่นเสร็จ',
+                    desc: 'ช่วงสัมภาษณ์สั้นๆ สุดจิกกัดแบบขำๆ ระหว่าง Master และลูกทีม!',
+                    thumbUrl: '',
+                    videoUrl: '',
+                    accent: 'yellow',
+                    emoji: '🎤'
+                },
+                // Long Form (3 EP)
+                {
+                    id: 'long-1',
+                    type: 'long',
+                    epNumber: 'LONG EP.01',
+                    title: 'เริ่มทริป One Day Trip! แบ่งทีมตะลุยแดนเนรมิตความสนุก',
+                    desc: 'พาเที่ยว Dream World แบบเต็มอิ่ม เปิดตัวสมาชิกทั้ง 7 คน และเริ่มภารกิจแรกพร้อมบทสัมภาษณ์สุดฮา',
+                    thumbUrl: '',
+                    videoUrl: '',
+                    accent: 'blue',
+                    emoji: '🏰'
+                },
+                {
+                    id: 'long-2',
+                    type: 'long',
+                    epNumber: 'LONG EP.02',
+                    title: 'ศึกเครื่องเล่นสุดเดือด! Master ปะทะ ลูกทีม',
+                    desc: 'จัดเต็มโซนเครื่องเล่นสุดหวาดเสียว สลับตัดเข้าห้องสัมภาษณ์สไตล์ The Face Thailand แบบเรียลๆ',
+                    thumbUrl: '',
+                    videoUrl: '',
+                    accent: 'pink',
+                    emoji: '🔥'
+                },
+                {
+                    id: 'long-3',
+                    type: 'long',
+                    epNumber: 'LONG EP.03',
+                    title: 'ปิดทริปสุดประทับใจ! เบื้องหลังความฮา & ความในใจทีมงาน',
+                    desc: 'เก็บตกโซนถ่ายรูปน่ารักๆ ช่วงเย็น พร้อมบทสัมภาษณ์ปิดท้ายสุดอบอุ่นและสนุกสนาน',
+                    thumbUrl: '',
+                    videoUrl: '',
+                    accent: 'orange',
+                    emoji: '✨'
+                }
+            ],
+            team: [
+                {
+                    id: 1,
+                    number: 'NO.01',
+                    name: 'ตั้ม',
+                    role: 'สมาชิกทีม DREAM WORLD VLOG',
+                    skill: '',
+                    imageUrl: '',
+                    theme: 'pink',
+                    hairColor: '#4A154B',
+                    shirtColor: '#FF4D94',
+                    bg: '#FFE4F0',
+                    emoji: '🎀'
+                },
+                {
+                    id: 2,
+                    number: 'NO.02',
+                    name: 'พั้น',
+                    role: 'Creative & Entertainment (เบื้องหลัง + หน้ากล้อง)',
+                    skill: `ความสามารถของเรา
+
+- Creative Thinking : คิดไอเดียและคอนเซปต์คอนเทนต์
+- Storytelling : เขียนบทและเล่าเรื่องให้น่าสนใจ
+- Content Planning : วางแผนรูปแบบและลำดับการถ่ายทำ
+- Visual Design : มีพื้นฐานด้านกราฟิก การออกแบบ และ Mood & Tone
+- Direction : มองภาพรวมและกำหนดทิศทางของงาน
+- Entertainment : สร้างสีสัน ความสนุกสนาน และบรรยากาศให้กับคลิป
+- On-camera Personality : สามารถแสดงออก พูดคุย เล่นมุก และสร้างความเป็นธรรมชาติหน้ากล้องได้
+
+สามารถช่วยได้ทั้งเบื้องหลังและหน้ากล้อง ตั้งแต่คิดคอนเซปต์ วางแผน ถ่ายทำ ไปจนถึงเป็นส่วนหนึ่งของคอนเทนต์`,
+                    imageUrl: '',
+                    customAvatar: 'punch',
+                    theme: 'yellow',
+                    hairColor: '#3B2820',
+                    shirtColor: '#E8DCC8',
+                    bg: '#FFF6CC',
+                    emoji: '✌️'
+                },
+                {
+                    id: 3,
+                    number: 'NO.03',
+                    name: 'ครีม',
+                    role: 'สมาชิกทีม DREAM WORLD VLOG',
+                    skill: '',
+                    imageUrl: '',
+                    theme: 'blue',
+                    hairColor: '#5C3A21',
+                    shirtColor: '#38BDF8',
+                    bg: '#E0F4FF',
+                    emoji: '🍓'
+                },
+                {
+                    id: 4,
+                    number: 'NO.04',
+                    name: 'เก็ท',
+                    role: 'สมาชิกทีม DREAM WORLD VLOG',
+                    skill: '',
+                    imageUrl: '',
+                    theme: 'orange',
+                    hairColor: '#2E1F47',
+                    shirtColor: '#FF8A3D',
+                    bg: '#FFEDD8',
+                    emoji: '⚡'
+                },
+                {
+                    id: 5,
+                    number: 'NO.05',
+                    name: 'การ์ตูน',
+                    role: 'สมาชิกทีม DREAM WORLD VLOG',
+                    skill: '',
+                    imageUrl: '',
+                    theme: 'pink',
+                    hairColor: '#831843',
+                    shirtColor: '#FF85B8',
+                    bg: '#FFE4F0',
+                    emoji: '🎨'
+                },
+                {
+                    id: 6,
+                    number: 'NO.06',
+                    name: 'กีต้าร์',
+                    role: 'สมาชิกทีม DREAM WORLD VLOG',
+                    skill: '',
+                    imageUrl: '',
+                    theme: 'blue',
+                    hairColor: '#1E293B',
+                    shirtColor: '#60A5FA',
+                    bg: '#E0F4FF',
+                    emoji: '🎸'
+                },
+                {
+                    id: 7,
+                    number: 'NO.07',
+                    name: 'สมาชิกคนที่ 7',
+                    role: 'รอเพิ่มข้อมูล • อาจจะเป็นคุณ!',
+                    skill: '',
+                    imageUrl: '',
+                    theme: 'mystery',
+                    hairColor: '#FF4D94',
+                    shirtColor: '#FFD43B',
+                    bg: '#FFF0F7',
+                    emoji: '❓',
+                    isMystery: true
+                }
+            ]
+        };
+
+        // Active Application State
+        let appState = loadState();
+        let currentFilter = 'all';
+        let toastTimer = null;
+
+        /* =================================================================== */
+        /* UTILITY & STORAGE FUNCTIONS                                         */
+        /* =================================================================== */
+
+        /**
+         * Safely escapes HTML special characters to prevent XSS.
+         */
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /**
+         * Loads saved state from localStorage safely with fallback to DEFAULT_DATA.
+         */
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed.episodes) || !Array.isArray(parsed.team)) {
+                    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+                }
+                return parsed;
+            } catch (err) {
+                console.error('Error loading saved data:', err);
+                return JSON.parse(JSON.stringify(DEFAULT_DATA));
+            }
+        }
+
+        /**
+         * Saves current state into localStorage safely.
+         */
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                return true;
+            } catch (err) {
+                console.error('Error saving state:', err);
+                showToast('พื้นที่จัดเก็บในเบราว์เซอร์เต็ม แนะนำให้ใช้รูปขนาดเล็กลงหรือวางลิงก์ URL นะครับ');
+                return false;
+            }
+        }
+
+        /**
+         * Shows a kawaii floating toast message (never uses browser alert()).
+         */
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const textEl = document.getElementById('toast-message');
+            if (!box || !textEl) return;
+
+            textEl.textContent = message;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3200);
+        }
+
+        /**
+         * Copies text to clipboard using document.execCommand('copy') for full iFrame/mobile compatibility.
+         */
+        function copyText(text, successMsg) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'fixed';
+                tempInput.style.top = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, 99999);
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(successMsg || 'คัดลอกเรียบร้อยแล้ว! ✨');
+            } catch (err) {
+                console.error('Copy failed:', err);
+                showToast('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง');
+            }
+        }
+
+        /**
+         * Resizes uploaded image file via offscreen canvas so mobile photos fit smoothly in localStorage.
+         */
+        function resizeImageFile(file, maxSize, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    try {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxSize || h > maxSize) {
+                            if (w > h) {
+                                h = Math.round((h * maxSize) / w);
+                                w = maxSize;
+                            } else {
+                                w = Math.round((w * maxSize) / h);
+                                h = maxSize;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                        callback(compressedDataUrl);
+                    } catch (err) {
+                        callback(e.target.result);
+                    }
+                };
+                img.onerror = function() {
+                    showToast('ไฟล์รูปภาพไม่ถูกต้อง กรุณาลองเลือกใหม่อีกครั้ง');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* =================================================================== */
+        /* RENDER HERO COVER                                                   */
+        /* =================================================================== */
+        function renderHeroCover() {
+            const customImg = document.getElementById('hero-custom-cover');
+            const defaultSvg = document.getElementById('hero-default-svg');
+            if (!customImg || !defaultSvg) return;
+
+            if (appState.heroCoverUrl && appState.heroCoverUrl.trim()) {
+                customImg.src = appState.heroCoverUrl.trim();
+                customImg.classList.remove('hidden');
+                defaultSvg.classList.add('hidden');
+            } else {
+                customImg.src = '';
+                customImg.classList.add('hidden');
+                defaultSvg.classList.remove('hidden');
+            }
+        }
+
+        /* =================================================================== */
+        /* RENDER EPISODES (SHORT 3 EP + LONG 3 EP)                            */
+        /* =================================================================== */
+        function filterEpisodes(type) {
+            currentFilter = type || 'all';
+            const shortBlock = document.getElementById('short-form-block');
+            const longBlock = document.getElementById('long-form-block');
+
+            if (shortBlock) shortBlock.classList.toggle('hidden', currentFilter === 'long');
+            if (longBlock) longBlock.classList.toggle('hidden', currentFilter === 'short');
+
+            const tabs = {
+                all: document.getElementById('tab-all'),
+                short: document.getElementById('tab-short'),
+                long: document.getElementById('tab-long')
+            };
+
+            Object.entries(tabs).forEach(([key, btn]) => {
+                if (!btn) return;
+                if (key === currentFilter) {
+                    btn.className = 'ep-tab-btn px-5 py-2 rounded-full font-display font-semibold text-sm bg-anime-pink text-white border-2 border-anime-ink transition-all';
+                } else {
+                    btn.className = 'ep-tab-btn px-5 py-2 rounded-full font-display font-semibold text-sm text-anime-ink hover:bg-anime-pinkSoft border-2 border-transparent transition-all';
+                }
+            });
+        }
+
+        function renderEpisodes() {
+            const shortGrid = document.getElementById('short-episodes-grid');
+            const longGrid = document.getElementById('long-episodes-grid');
+            if (!shortGrid || !longGrid) return;
+
+            shortGrid.innerHTML = '';
+            longGrid.innerHTML = '';
+
+            const accentStyles = {
+                orange: { shadow: 'shadow-anime-orange', badge: 'bg-anime-orange text-white', bg: 'from-anime-orangeSoft via-amber-100 to-anime-pinkSoft' },
+                pink: { shadow: 'shadow-anime-pink', badge: 'bg-anime-pink text-white', bg: 'from-anime-pinkSoft via-pink-100 to-anime-yellowSoft' },
+                yellow: { shadow: 'shadow-anime-yellow', badge: 'bg-anime-yellow text-anime-ink', bg: 'from-anime-yellowSoft via-yellow-100 to-anime-orangeSoft' },
+                blue: { shadow: 'shadow-anime-blue', badge: 'bg-anime-blue text-white', bg: 'from-anime-blueSoft via-sky-100 to-anime-pinkSoft' }
+            };
+
+            appState.episodes.forEach((ep) => {
+                const st = accentStyles[ep.accent] || accentStyles.pink;
+                const hasThumb = Boolean(ep.thumbUrl && ep.thumbUrl.trim());
+                const hasVideo = Boolean(ep.videoUrl && ep.videoUrl.trim());
+
+                const card = document.createElement('div');
+                card.className = `group bg-white border-[3px] border-anime-ink rounded-[1.8rem] p-4 ${st.shadow} hover:-translate-y-1.5 transition-all flex flex-col justify-between`;
+
+                card.innerHTML = `
+                    <div>
+                        <div onclick="openPlayerModal('${ep.id}')" class="relative cursor-pointer rounded-2xl overflow-hidden border-[3px] border-anime-ink aspect-video mb-4 bg-gradient-to-br ${st.bg} flex flex-col items-center justify-center text-center p-4">
+                            ${hasThumb
+                                ? `<img src="${escapeHTML(ep.thumbUrl)}" alt="${escapeHTML(ep.title)}" class="w-full h-full object-cover absolute inset-0 group-hover:scale-105 transition-transform duration-500" onerror="this.remove()">`
+                                : `<div class="text-4xl sm:text-5xl mb-2 group-hover:scale-110 transition-transform">${ep.emoji || '🎬'}</div>
+                                   <span class="font-display font-semibold text-xs text-anime-ink/75 bg-white/85 px-3 py-1 rounded-full border border-anime-ink/20">พื้นที่ใส่ภาพปก & วิดีโอ</span>`
+                            }
+                            <span class="absolute top-2.5 left-2.5 ${st.badge} font-display font-bold text-[11px] px-3 py-0.5 rounded-full border-2 border-anime-ink shadow-anime-sm">
+                                ${escapeHTML(ep.epNumber)}
+                            </span>
+                            <span class="absolute top-2.5 right-2.5 ${hasVideo ? 'bg-emerald-400 text-anime-ink' : 'bg-white/95 text-anime-ink'} font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full border-2 border-anime-ink">
+                                ${hasVideo ? '▶ พร้อมรับชม' : '⏳ เร็วๆ นี้'}
+                            </span>
+                            <div class="absolute bottom-2.5 right-2.5 w-10 h-10 rounded-full bg-anime-pink text-white border-2 border-anime-ink shadow-anime-sm flex items-center justify-center text-sm group-hover:scale-110 transition-transform">
+                                ▶
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-anime-ink leading-snug mb-1.5">
+                            ${escapeHTML(ep.title)}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-anime-ink/75 leading-relaxed mb-4">
+                            ${escapeHTML(ep.desc)}
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-2 border-t-2 border-dashed border-anime-pinkSoft">
+                        <button onclick="openPlayerModal('${ep.id}')" class="py-2 px-3 rounded-xl bg-anime-pink hover:bg-pink-500 text-white border-2 border-anime-ink font-display font-semibold text-xs shadow-anime-sm transition-all">
+                            ${hasVideo ? '▶ ดูวิดีโอ' : '▶ ดูตัวอย่าง'}
+                        </button>
+                        <button onclick="openEpisodeModal('${ep.id}')" class="py-2 px-3 rounded-xl bg-anime-yellowSoft hover:bg-anime-yellow text-anime-ink border-2 border-anime-ink font-display font-semibold text-xs transition-colors">
+                            + ใส่ปก/วิดีโอ
+                        </button>
+                    </div>
+                `;
+
+                if (ep.type === 'short') shortGrid.appendChild(card);
+                else longGrid.appendChild(card);
+            });
+
+            filterEpisodes(currentFilter);
+        }
+
+        /* =================================================================== */
+        /* RENDER OUR TEAM (ALL 7 MEMBERS)                                     */
+        /* =================================================================== */
+
+        /**
+         * Creates a custom kawaii Japanese chibi anime SVG avatar for each member.
+         */
+        function createAnimeAvatar(member) {
+            // Mystery silhouette card for Member #7
+            if (member.isMystery) {
+                return `
+                    <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="200" height="200" fill="${member.bg || '#FFF0F7'}"/>
+                        <circle cx="100" cy="100" r="78" fill="#FFFFFF" stroke="#FF85B8" stroke-width="3" stroke-dasharray="8 6"/>
+                        <circle cx="100" cy="84" r="32" fill="#FFD1E8" stroke="#4A154B" stroke-width="3.5"/>
+                        <path d="M52,162 C52,128 74,116 100,116 C126,116 148,128 148,162" fill="#FF85B8" stroke="#4A154B" stroke-width="3.5"/>
+                        <text x="100" y="96" text-anchor="middle" font-family="Mitr, sans-serif" font-weight="700" font-size="38" fill="#FF4D94">?</text>
+                        <text x="160" y="45" font-size="20">✨</text>
+                        <text x="30" y="55" font-size="18">💖</text>
+                    </svg>
+                `;
+            }
+
+            // Custom Kawaii Chibi Avatar for พั้น (Bun with pink/white scrunchie, cream cardigan, peace sign)
+            if (member.customAvatar === 'punch') {
+                return `
+                    <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="200" height="200" fill="#FFF6CC"/>
+                        <circle cx="100" cy="108" r="78" fill="#FFFFFF" opacity="0.7"/>
+                        <!-- Sparkles -->
+                        <text x="24" y="44" font-size="18">✨</text>
+                        <text x="158" y="48" font-size="18">🌸</text>
+                        <!-- Hair Back & Bun -->
+                        <circle cx="122" cy="40" r="21" fill="#3B2820" stroke="#4A154B" stroke-width="3.5"/>
+                        <!-- Cute Pink & White Scrunchie -->
+                        <ellipse cx="121" cy="48" rx="22" ry="9" transform="rotate(14 121 48)" fill="#FF9BC4" stroke="#4A154B" stroke-width="3"/>
+                        <ellipse cx="124" cy="41" rx="18" ry="8" transform="rotate(14 124 41)" fill="#FFFFFF" stroke="#4A154B" stroke-width="3"/>
+                        <!-- Fluffy Hair Dome -->
+                        <path d="M50,108 C46,66 72,44 100,44 C128,44 154,66 150,108 C150,132 136,144 100,144 C64,144 50,132 50,108 Z" fill="#3B2820" stroke="#4A154B" stroke-width="3.5"/>
+                        <!-- Cream Cardigan & White Inner Tee -->
+                        <path d="M44,195 C46,154 70,140 100,140 C130,140 154,154 156,195 Z" fill="#E8DCC8" stroke="#4A154B" stroke-width="3.5"/>
+                        <path d="M76,142 L100,185 L124,142 Z" fill="#FFFFFF" stroke="#4A154B" stroke-width="3"/>
+                        <!-- Cute Rounded Face -->
+                        <ellipse cx="100" cy="104" rx="41" ry="37" fill="#FFE6D5" stroke="#4A154B" stroke-width="3.5"/>
+                        <!-- Soft Wispy Bangs -->
+                        <path d="M62,92 C66,68 84,60 100,62 C116,60 134,68 138,92 C128,78 114,76 100,82 C86,76 72,78 62,92 Z" fill="#3B2820"/>
+                        <!-- Happy Smiling Anime Eyes -->
+                        <path d="M75,102 Q83,94 91,102" fill="none" stroke="#4A154B" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M109,102 Q117,94 125,102" fill="none" stroke="#4A154B" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Rosy Cheeks -->
+                        <ellipse cx="72" cy="112" rx="9" ry="5" fill="#FF85B8" opacity="0.65"/>
+                        <ellipse cx="128" cy="112" rx="9" ry="5" fill="#FF85B8" opacity="0.65"/>
+                        <!-- Sweet Smile -->
+                        <path d="M88,118 Q100,129 112,118" fill="none" stroke="#4A154B" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Peace Sign Hand (Chibi) -->
+                        <g transform="translate(52, 125) rotate(-10)">
+                            <rect x="6" y="-8" width="8" height="24" rx="4" transform="rotate(-14 10 4)" fill="#FFE6D5" stroke="#4A154B" stroke-width="3"/>
+                            <rect x="16" y="-10" width="8" height="25" rx="4" transform="rotate(14 20 4)" fill="#FFE6D5" stroke="#4A154B" stroke-width="3"/>
+                            <rect x="5" y="12" width="22" height="19" rx="9" fill="#FFE6D5" stroke="#4A154B" stroke-width="3"/>
+                        </g>
+                    </svg>
+                `;
+            }
+
+            // Standard Cute Chibi Anime Avatar for Members 1, 3, 4, 5, 6
+            const hair = member.hairColor || '#4A154B';
+            const shirt = member.shirtColor || '#FF4D94';
+            const bg = member.bg || '#FFE4F0';
+            const sparkle = member.emoji || '✨';
+
+            return `
+                <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="200" height="200" fill="${bg}"/>
+                    <circle cx="100" cy="108" r="76" fill="#FFFFFF" opacity="0.72"/>
+                    <!-- Hair Back -->
+                    <circle cx="100" cy="88" r="46" fill="${hair}" stroke="#4A154B" stroke-width="3.5"/>
+                    <!-- Shoulders & Outfit -->
+                    <path d="M48,194 C50,152 72,140 100,140 C128,140 150,152 152,194 Z" fill="${shirt}" stroke="#4A154B" stroke-width="3.5"/>
+                    <path d="M84,141 L100,158 L116,141" fill="#FFFFFF" stroke="#4A154B" stroke-width="3"/>
+                    <!-- Face -->
+                    <circle cx="100" cy="100" r="36" fill="#FFE8D6" stroke="#4A154B" stroke-width="3.5"/>
+                    <!-- Anime Bangs -->
+                    <path d="M62,92 C66,60 85,52 100,52 C115,52 134,60 138,92 C128,76 116,74 105,86 C98,74 86,74 78,86 C70,76 66,82 62,92 Z" fill="${hair}" stroke="#4A154B" stroke-width="3"/>
+                    <!-- Kawaii Sparkling Eyes -->
+                    <circle cx="85" cy="102" r="5.5" fill="#4A154B"/>
+                    <circle cx="83" cy="100" r="2" fill="#FFFFFF"/>
+                    <circle cx="115" cy="102" r="5.5" fill="#4A154B"/>
+                    <circle cx="113" cy="100" r="2" fill="#FFFFFF"/>
+                    <!-- Blush Cheeks -->
+                    <ellipse cx="74" cy="112" rx="7" ry="4" fill="#FF85B8" opacity="0.65"/>
+                    <ellipse cx="126" cy="112" rx="7" ry="4" fill="#FF85B8" opacity="0.65"/>
+                    <!-- Cheerful Smile -->
+                    <path d="M90,116 Q100,126 110,116" fill="none" stroke="#4A154B" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- Floating Emblem -->
+                    <text x="158" y="44" font-size="22">${sparkle}</text>
+                    <text x="24" y="48" font-size="16">✦</text>
+                </svg>
+            `;
+        }
+
+        /**
+         * Formats multi-line member skills cleanly (highlights bullet titles before ":").
+         */
+        function formatSkillHTML(skillText, isFullView) {
+            const lines = skillText.split('\n').map(l => l.trim());
+            let html = '';
+
+            lines.forEach((line) => {
+                if (!line) return;
+                if (line.startsWith('-') || line.startsWith('•')) {
+                    const clean = line.replace(/^[-•]\s*/, '');
+                    const colonIdx = clean.indexOf(':');
+                    if (colonIdx !== -1) {
+                        const title = clean.slice(0, colonIdx).trim();
+                        const detail = clean.slice(colonIdx + 1).trim();
+                        html += `
+                            <li class="flex items-start gap-1.5 ${isFullView ? 'text-sm py-1' : 'text-[11px] py-0.5'} leading-snug">
+                                <span class="text-anime-pink font-bold mt-0.5">✦</span>
+                                <span><strong class="text-anime-pink font-semibold">${escapeHTML(title)} :</strong> ${escapeHTML(detail)}</span>
+                            </li>
+                        `;
+                    } else {
+                        html += `
+                            <li class="flex items-start gap-1.5 ${isFullView ? 'text-sm py-1' : 'text-[11px] py-0.5'} leading-snug">
+                                <span class="text-anime-pink font-bold mt-0.5">✦</span>
+                                <span>${escapeHTML(clean)}</span>
+                            </li>
+                        `;
+                    }
+                } else {
+                    html += `<p class="${isFullView ? 'text-sm my-2 font-medium' : 'text-[11px] my-1.5 font-medium'} text-anime-ink leading-relaxed">${escapeHTML(line)}</p>`;
+                }
+            });
+
+            return `<ul class="list-none space-y-0.5 text-left">${html}</ul>`;
+        }
+
+        /**
+         * Renders all 7 team members into #team-grid.
+         */
+        function renderTeam() {
+            const grid = document.getElementById('team-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const themeMap = {
+                pink: { shadow: 'shadow-anime-pink', badge: 'bg-anime-pink text-white', border: 'border-anime-pinkLight' },
+                yellow: { shadow: 'shadow-anime-yellow', badge: 'bg-anime-yellow text-anime-ink', border: 'border-anime-yellow' },
+                blue: { shadow: 'shadow-anime-blue', badge: 'bg-anime-blue text-white', border: 'border-anime-blue' },
+                orange: { shadow: 'shadow-anime-orange', badge: 'bg-anime-orange text-white', border: 'border-anime-orange' },
+                mystery: { shadow: 'shadow-anime', badge: 'bg-anime-ink text-anime-yellow', border: 'border-anime-pink' }
+            };
+
+            appState.team.forEach((member) => {
+                const st = themeMap[member.theme] || themeMap.pink;
+                const hasImage = Boolean(member.imageUrl && member.imageUrl.trim());
+                const hasSkill = Boolean(member.skill && member.skill.trim());
+                const isLongSkill = hasSkill && member.skill.length > 90;
+
+                const card = document.createElement('div');
+                card.className = `group bg-white border-[3px] border-anime-ink rounded-[1.8rem] p-4 ${st.shadow} hover:-translate-y-1.5 transition-all flex flex-col justify-between ${member.isMystery ? 'bg-gradient-to-b from-white to-anime-pinkSoft/70' : ''}`;
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Top Row: Member Number & Quick Edit Button -->
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="${st.badge} font-display font-bold text-xs px-3 py-0.5 rounded-full border-2 border-anime-ink shadow-anime-sm">
+                                ${escapeHTML(member.number)}
+                            </span>
+                            <button onclick="openMemberModal(${member.id})" class="w-8 h-8 rounded-full bg-anime-cream hover:bg-anime-yellow border-2 border-anime-ink flex items-center justify-center text-xs transition-colors" title="แก้ไขข้อมูลสมาชิก">
+                                ✏️
+                            </button>
+                        </div>
+
+                        <!-- Avatar / Uploaded Real Photo -->
+                        <div onclick="openProfileModal(${member.id})" class="cursor-pointer relative aspect-square rounded-2xl overflow-hidden border-[3px] border-anime-ink mb-3.5 bg-anime-pinkSoft">
+                            ${hasImage
+                                ? `<img src="${escapeHTML(member.imageUrl)}" alt="${escapeHTML(member.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                   <div style="display:none;" class="w-full h-full">${createAnimeAvatar(member)}</div>`
+                                : createAnimeAvatar(member)
+                            }
+                            ${member.isMystery
+                                ? `<div class="absolute bottom-2 inset-x-2 text-center bg-anime-yellow/95 border-2 border-anime-ink rounded-full py-0.5 text-[11px] font-display font-bold text-anime-ink">รอเพิ่มข้อมูล ✨</div>`
+                                : ''
+                            }
+                        </div>
+
+                        <!-- Member Name & Role -->
+                        <div class="text-center mb-3">
+                            <h3 class="font-display font-bold text-xl text-anime-ink flex items-center justify-center gap-1.5">
+                                <span>${escapeHTML(member.name)}</span>
+                                <span class="text-base">${member.emoji || '✨'}</span>
+                            </h3>
+                            <p class="text-xs font-medium text-anime-pink mt-0.5 line-clamp-1">
+                                ${escapeHTML(member.role || 'ทีม DREAM WORLD VLOG')}
+                            </p>
+                        </div>
+
+                        <!-- Skill Box (Editable Slot) -->
+                        <div class="rounded-2xl border-2 ${hasSkill ? 'border-anime-pinkLight bg-anime-cream/80' : 'border-dashed border-anime-ink/30 bg-anime-cream/50'} p-3 mb-3">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="font-display font-semibold text-[11px] text-anime-ink/70 uppercase tracking-wide">🌟 ความสามารถ</span>
+                                ${isLongSkill ? `<button onclick="openProfileModal(${member.id})" class="text-[11px] font-display font-semibold text-anime-pink hover:underline">ดูเต็มๆ ↗</button>` : ''}
+                            </div>
+                            ${hasSkill
+                                ? `<div class="${isLongSkill ? 'max-h-36 overflow-y-auto pr-1' : ''}">${formatSkillHTML(member.skill, false)}</div>`
+                                : `<p class="text-xs text-anime-ink/50 italic text-center py-2">เว้นช่องความสามารถไว้สำหรับกรอกข้อมูลภายหลัง</p>`
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Card Action Buttons -->
+                    <div class="flex gap-2">
+                        ${isLongSkill
+                            ? `<button onclick="openProfileModal(${member.id})" class="flex-1 py-2 px-3 rounded-xl bg-anime-pink hover:bg-pink-500 text-white border-2 border-anime-ink font-display font-semibold text-xs shadow-anime-sm transition-all">✨ ดูเต็มๆ</button>`
+                            : ''
+                        }
+                        <button onclick="openMemberModal(${member.id})" class="${isLongSkill ? 'px-3' : 'w-full'} py-2 rounded-xl bg-anime-yellowSoft hover:bg-anime-yellow text-anime-ink border-2 border-anime-ink font-display font-semibold text-xs transition-colors">
+                            ${hasSkill ? '✏️ แก้ไข' : '✏️ เพิ่มรูป & ความสามารถ'}
+                        </button>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        /* =================================================================== */
+        /* MODAL HANDLERS                                                      */
+        /* =================================================================== */
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Open Full Character Profile Modal
+        function openProfileModal(memberId) {
+            const member = appState.team.find(m => m.id === memberId);
+            if (!member) return;
+            const body = document.getElementById('profile-modal-body');
+            if (!body) return;
+
+            const hasImage = Boolean(member.imageUrl && member.imageUrl.trim());
+            const hasSkill = Boolean(member.skill && member.skill.trim());
+
+            body.innerHTML = `
+                <div class="flex flex-col sm:flex-row items-center gap-4 mb-5 pt-2">
+                    <div class="w-28 h-28 shrink-0 rounded-2xl overflow-hidden border-[3px] border-anime-ink shadow-anime-sm bg-anime-pinkSoft">
+                        ${hasImage
+                            ? `<img src="${escapeHTML(member.imageUrl)}" alt="${escapeHTML(member.name)}" class="w-full h-full object-cover">`
+                            : createAnimeAvatar(member)
+                        }
+                    </div>
+                    <div class="text-center sm:text-left">
+                        <span class="inline-block bg-anime-yellow text-anime-ink font-display font-bold text-xs px-3 py-0.5 rounded-full border-2 border-anime-ink mb-1.5">
+                            ${escapeHTML(member.number)}
+                        </span>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-anime-ink">
+                            ${escapeHTML(member.name)} ${member.emoji || '✨'}
+                        </h3>
+                        <p class="text-sm font-medium text-anime-pink mt-0.5">${escapeHTML(member.role || 'สมาชิกทีม DREAM WORLD VLOG')}</p>
+                    </div>
+                </div>
+
+                <div class="bg-anime-cream border-2 border-anime-pinkLight rounded-2xl p-4 mb-5">
+                    <h4 class="font-display font-bold text-sm text-anime-ink mb-2">🌟 ความสามารถพิเศษ & จุดเด่น</h4>
+                    ${hasSkill
+                        ? formatSkillHTML(member.skill, true)
+                        : `<p class="text-sm text-anime-ink/60 italic py-2">ยังไม่ได้กรอกข้อมูลความสามารถ กดปุ่มแก้ไขด้านล่างเพื่อเพิ่มข้อมูลได้เลย!</p>`
+                    }
+                </div>
+
+                <div class="flex gap-2.5">
+                    <button onclick="closeModal('profile-modal'); openMemberModal(${member.id});" class="flex-1 bg-anime-pink hover:bg-pink-500 text-white font-display font-semibold py-2.5 rounded-2xl border-2 border-anime-ink shadow-anime-sm transition-all">
+                        ✏️ แก้ไขข้อมูล / เปลี่ยนรูป
+                    </button>
+                    <button onclick="closeModal('profile-modal')" class="px-5 bg-anime-cream hover:bg-gray-100 font-display font-medium py-2.5 rounded-2xl border-2 border-anime-ink">
+                        ปิด
+                    </button>
+                </div>
+            `;
+
+            openModal('profile-modal');
+        }
+
+        // Open Member Editor Modal
+        function openMemberModal(memberId) {
+            const member = appState.team.find(m => m.id === memberId);
+            if (!member) return;
+
+            document.getElementById('edit-member-id').value = member.id;
+            document.getElementById('edit-member-name').value = member.name || '';
+            document.getElementById('edit-member-role').value = member.role || '';
+            document.getElementById('edit-member-skill').value = member.skill || '';
+            document.getElementById('edit-member-image').value = member.imageUrl || '';
+            document.getElementById('edit-member-file').value = '';
+
+            const previewWrap = document.getElementById('edit-member-preview-wrap');
+            const previewImg = document.getElementById('edit-member-preview');
+            if (member.imageUrl && member.imageUrl.trim()) {
+                previewImg.src = member.imageUrl.trim();
+                previewWrap.classList.remove('hidden');
+                previewWrap.classList.add('flex');
+            } else {
+                previewWrap.classList.add('hidden');
+                previewWrap.classList.remove('flex');
+            }
+
+            openModal('member-modal');
+        }
+
+        function clearEditMemberImage() {
+            document.getElementById('edit-member-image').value = '';
+            document.getElementById('edit-member-file').value = '';
+            const previewWrap = document.getElementById('edit-member-preview-wrap');
+            previewWrap.classList.add('hidden');
+            previewWrap.classList.remove('flex');
+        }
+
+        // Open Episode Editor Modal
+        function openEpisodeModal(epId) {
+            const ep = appState.episodes.find(e => e.id === epId);
+            if (!ep) return;
+
+            document.getElementById('edit-ep-id').value = ep.id;
+            document.getElementById('edit-ep-badge').textContent = `${ep.epNumber} • ${ep.type === 'short' ? 'Short Form' : 'Long Form'}`;
+            document.getElementById('edit-ep-title').value = ep.title || '';
+            document.getElementById('edit-ep-desc').value = ep.desc || '';
+            document.getElementById('edit-ep-thumb').value = ep.thumbUrl || '';
+            document.getElementById('edit-ep-video').value = ep.videoUrl || '';
+
+            openModal('episode-modal');
+        }
+
+        // Convert YouTube URL to Embed URL if possible
+        function getYouTubeEmbedUrl(url) {
+            if (!url) return null;
+            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+        }
+
+        // Open Episode Video Player / Coming Soon Modal
+        function openPlayerModal(epId) {
+            const ep = appState.episodes.find(e => e.id === epId);
+            if (!ep) return;
+
+            const badge = document.getElementById('player-badge');
+            const title = document.getElementById('player-title');
+            const content = document.getElementById('player-content');
+            const desc = document.getElementById('player-desc');
+
+            badge.textContent = `${ep.epNumber} • ${ep.type === 'short' ? 'SHORT FORM' : 'LONG FORM'}`;
+            badge.className = `inline-block text-xs font-display font-bold px-3 py-1 rounded-full border-2 border-anime-ink mb-1.5 ${ep.type === 'short' ? 'bg-anime-orange text-white' : 'bg-anime-blue text-white'}`;
+            title.textContent = ep.title;
+            desc.textContent = ep.desc;
+
+            const videoUrl = (ep.videoUrl || '').trim();
+            const ytEmbed = getYouTubeEmbedUrl(videoUrl);
+
+            if (ytEmbed) {
+                content.innerHTML = `<iframe src="${ytEmbed}" title="${escapeHTML(ep.title)}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            } else if (videoUrl) {
+                content.innerHTML = `
+                    <div class="text-5xl mb-3">🎬</div>
+                    <p class="font-display font-bold text-lg text-anime-ink mb-2">พร้อมรับชมวิดีโอแล้ว!</p>
+                    <p class="text-xs sm:text-sm text-anime-ink/75 mb-4">กดปุ่มด้านล่างเพื่อเปิดดูวิดีโอเต็มบนแพลตฟอร์มปลายทาง</p>
+                    <a href="${escapeHTML(videoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-anime-pink hover:bg-pink-500 text-white font-display font-semibold px-6 py-2.5 rounded-full border-2 border-anime-ink shadow-anime-sm">
+                        <span>▶ เปิดวิดีโอ</span>
+                        <span>↗</span>
+                    </a>
+                `;
+            } else {
+                content.innerHTML = `
+                    <div class="text-5xl mb-3 animate-float">${ep.emoji || '🎥'}</div>
+                    <p class="font-display font-bold text-xl text-anime-ink mb-1.5">กำลังเตรียมถ่ายทำ • COMING SOON!</p>
+                    <p class="text-xs sm:text-sm text-anime-ink/75 max-w-md mb-4">พื้นที่นี้รองรับการเพิ่มลิงก์วิดีโอ YouTube, TikTok หรือ Google Drive ในอนาคต</p>
+                    <button onclick="closePlayerModal(); openEpisodeModal('${ep.id}');" class="inline-flex items-center gap-1.5 bg-anime-yellow hover:bg-yellow-300 text-anime-ink font-display font-semibold text-sm px-5 py-2.5 rounded-full border-2 border-anime-ink shadow-anime-sm">
+                        <span>+ เพิ่มลิงก์วิดีโอ / ภาพปกตอนนี้</span>
+                    </button>
+                `;
+            }
+
+            openModal('player-modal');
+        }
+
+        function closePlayerModal() {
+            const content = document.getElementById('player-content');
+            if (content) content.innerHTML = ''; // Stop playing embedded video
+            closeModal('player-modal');
+        }
+
+        // Open Hero Cover Editor Modal
+        function openCoverModal() {
+            document.getElementById('edit-cover-url').value = appState.heroCoverUrl || '';
+            document.getElementById('edit-cover-file').value = '';
+            openModal('cover-modal');
+        }
+
+        function clearCoverImage() {
+            appState.heroCoverUrl = '';
+            saveState();
+            renderHeroCover();
+            closeModal('cover-modal');
+            showToast('กลับมาใช้ภาพปกสวนสนุกสไตล์อนิเมะแล้ว! 🎡');
+        }
+
+        // Reset Confirmation Modal
+        function openResetConfirm() {
+            openModal('reset-modal');
+        }
+
+        function executeResetData() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {
+                console.error(err);
+            }
+            appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            renderHeroCover();
+            renderEpisodes();
+            renderTeam();
+            closeModal('reset-modal');
+            showToast('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นเรียบร้อยแล้ว! ✨');
+        }
+
+        /* =================================================================== */
+        /* EVENT LISTENERS & INITIALIZATION                                    */
+        /* =================================================================== */
+
+        function setupEventListeners() {
+            // 1. Mobile Navigation Drawer Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden', !isHidden);
+                    if (iconOpen) iconOpen.classList.toggle('hidden', isHidden);
+                    if (iconClose) iconClose.classList.toggle('hidden', !isHidden);
+                });
+
+                document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        if (iconOpen) iconOpen.classList.remove('hidden');
+                        if (iconClose) iconClose.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. Member Image File Upload (Auto-resized for Mobile)
+            const memberFileInput = document.getElementById('edit-member-file');
+            if (memberFileInput) {
+                memberFileInput.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    resizeImageFile(file, 480, (dataUrl) => {
+                        document.getElementById('edit-member-image').value = dataUrl;
+                        const previewImg = document.getElementById('edit-member-preview');
+                        const previewWrap = document.getElementById('edit-member-preview-wrap');
+                        previewImg.src = dataUrl;
+                        previewWrap.classList.remove('hidden');
+                        previewWrap.classList.add('flex');
+                        showToast('โหลดรูปภาพเรียบร้อย กดบันทึกได้เลย! 📷');
+                    });
+                });
+            }
+
+            // 3. Member Edit Form Submit
+            const memberForm = document.getElementById('member-form');
+            if (memberForm) {
+                memberForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const id = Number(document.getElementById('edit-member-id').value);
+                    const member = appState.team.find(m => m.id === id);
+                    if (!member) return;
+
+                    member.name = document.getElementById('edit-member-name').value.trim() || member.name;
+                    member.role = document.getElementById('edit-member-role').value.trim();
+                    member.skill = document.getElementById('edit-member-skill').value.trim();
+                    member.imageUrl = document.getElementById('edit-member-image').value.trim();
+
+                    // If Member #7 is edited with a real name or skill, turn off mystery placeholder
+                    if (member.id === 7 && (member.name !== 'สมาชิกคนที่ 7' || member.skill || member.imageUrl)) {
+                        member.isMystery = false;
+                        if (member.emoji === '❓') member.emoji = '🌟';
+                    }
+
+                    saveState();
+                    renderTeam();
+                    closeModal('member-modal');
+                    showToast(`บันทึกข้อมูลของ ${member.name} เรียบร้อยแล้ว! 💗`);
+                });
+            }
+
+            // 4. Episode Edit Form Submit
+            const epForm = document.getElementById('episode-form');
+            if (epForm) {
+                epForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const id = document.getElementById('edit-ep-id').value;
+                    const ep = appState.episodes.find(item => item.id === id);
+                    if (!ep) return;
+
+                    ep.title = document.getElementById('edit-ep-title').value.trim() || ep.title;
+                    ep.desc = document.getElementById('edit-ep-desc').value.trim();
+                    ep.thumbUrl = document.getElementById('edit-ep-thumb').value.trim();
+                    ep.videoUrl = document.getElementById('edit-ep-video').value.trim();
+
+                    saveState();
+                    renderEpisodes();
+                    closeModal('episode-modal');
+                    showToast(`อัปเดต ${ep.epNumber} เรียบร้อยแล้ว! 🎬`);
+                });
+            }
+
+            // 5. Hero Cover Upload & Submit
+            const coverFileInput = document.getElementById('edit-cover-file');
+            if (coverFileInput) {
+                coverFileInput.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    resizeImageFile(file, 960, (dataUrl) => {
+                        document.getElementById('edit-cover-url').value = dataUrl;
+                        showToast('เลือกรูปภาพปกแล้ว กดบันทึกได้เลย! 🖼️');
+                    });
+                });
+            }
+
+            const coverForm = document.getElementById('cover-form');
+            if (coverForm) {
+                coverForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    appState.heroCoverUrl = document.getElementById('edit-cover-url').value.trim();
+                    saveState();
+                    renderHeroCover();
+                    closeModal('cover-modal');
+                    showToast('อัปเดตภาพปกโปรเจกต์แล้ว! ✨');
+                });
+            }
+
+            // 6. Close Modals on Backdrop Click or Escape Key
+            ['member-modal', 'profile-modal', 'episode-modal', 'player-modal', 'cover-modal', 'reset-modal'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('click', (e) => {
+                    if (e.target === el) {
+                        if (id === 'player-modal') closePlayerModal();
+                        else closeModal(id);
+                    }
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closePlayerModal();
+                    ['member-modal', 'profile-modal', 'episode-modal', 'cover-modal', 'reset-modal'].forEach(closeModal);
+                }
+            });
+        }
+
+        /**
+         * Bootstraps all UI sections reliably on load.
+         */
+        function initApp() {
+            try { renderHeroCover(); } catch (err) { console.error('renderHeroCover error:', err); }
+            try { renderEpisodes(); } catch (err) { console.error('renderEpisodes error:', err); }
+            try { renderTeam(); } catch (err) { console.error('renderTeam error:', err); }
+            try { setupEventListeners(); } catch (err) { console.error('setupEventListeners error:', err); }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
