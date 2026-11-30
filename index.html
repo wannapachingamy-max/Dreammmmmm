@@ -220,8 +220,8 @@
                     </div>
 
                     <div class="relative rounded-[1.6rem] overflow-hidden border-[3px] border-anime-ink bg-gradient-to-b from-sky-200 via-pink-100 to-yellow-100 aspect-[4/3]">
-                        <!-- Custom Cover Photo Layer -->
-                        <img id="hero-custom-cover" src="" alt="ภาพปกโปรเจกต์ DREAM WORLD VLOG" class="hidden w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('hero-default-svg').classList.remove('hidden');">
+                        <!-- Custom Cover Photo Layer (Default: IMG_3751.jpeg with fallback to Anime SVG) -->
+                        <img id="hero-custom-cover" src="IMG_3751.jpeg" alt="ภาพปกโปรเจกต์ DREAM WORLD VLOG" class="w-full h-full object-cover" onload="this.classList.remove('hidden'); document.getElementById('hero-default-svg').classList.add('hidden');" onerror="this.classList.add('hidden'); document.getElementById('hero-default-svg').classList.remove('hidden');">
 
                         <!-- Default Kawaii Japanese Anime Dream World Illustration -->
                         <svg id="hero-default-svg" viewBox="0 0 600 450" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
@@ -892,7 +892,8 @@
         const STORAGE_KEY = 'dream_world_vlog_data_v3';
 
         const DEFAULT_DATA = {
-            heroCoverUrl: '',
+            heroCoverUrl: 'IMG_3751.jpeg',
+            heroCoverManuallyCleared: false,
             episodes: [
                 // Short Form (3 EP)
                 {
@@ -970,7 +971,7 @@
                     name: 'ตั้ม',
                     role: 'สมาชิกทีม DREAM WORLD VLOG',
                     skill: '',
-                    imageUrl: '',
+                    imageUrl: 'IMG_3404.jpeg',
                     theme: 'pink',
                     hairColor: '#4A154B',
                     shirtColor: '#FF4D94',
@@ -993,7 +994,7 @@
 - On-camera Personality : สามารถแสดงออก พูดคุย เล่นมุก และสร้างความเป็นธรรมชาติหน้ากล้องได้
 
 สามารถช่วยได้ทั้งเบื้องหลังและหน้ากล้อง ตั้งแต่คิดคอนเซปต์ วางแผน ถ่ายทำ ไปจนถึงเป็นส่วนหนึ่งของคอนเทนต์`,
-                    imageUrl: '',
+                    imageUrl: 'IMG_3757.png',
                     customAvatar: 'punch',
                     theme: 'yellow',
                     hairColor: '#3B2820',
@@ -1020,7 +1021,7 @@
                     name: 'เก็ท',
                     role: 'สมาชิกทีม DREAM WORLD VLOG',
                     skill: '',
-                    imageUrl: '',
+                    imageUrl: 'IMG_6624 (1).jpeg',
                     theme: 'orange',
                     hairColor: '#2E1F47',
                     shirtColor: '#FF8A3D',
@@ -1033,7 +1034,7 @@
                     name: 'การ์ตูน',
                     role: 'สมาชิกทีม DREAM WORLD VLOG',
                     skill: '',
-                    imageUrl: '',
+                    imageUrl: 'ตูน.jpeg',
                     theme: 'pink',
                     hairColor: '#831843',
                     shirtColor: '#FF85B8',
@@ -1046,7 +1047,7 @@
                     name: 'กีต้าร์',
                     role: 'สมาชิกทีม DREAM WORLD VLOG',
                     skill: '',
-                    imageUrl: '',
+                    imageUrl: 'ต้า.jpeg',
                     theme: 'blue',
                     hairColor: '#1E293B',
                     shirtColor: '#60A5FA',
@@ -1103,6 +1104,17 @@
                 if (!Array.isArray(parsed.episodes) || !Array.isArray(parsed.team)) {
                     return JSON.parse(JSON.stringify(DEFAULT_DATA));
                 }
+                // Apply default IMG_3751.jpeg cover if not manually cleared by user
+                if (!parsed.heroCoverUrl && !parsed.heroCoverManuallyCleared) {
+                    parsed.heroCoverUrl = DEFAULT_DATA.heroCoverUrl;
+                }
+                // Apply default member photo filenames if not set or manually cleared
+                parsed.team.forEach((member) => {
+                    const def = DEFAULT_DATA.team.find(d => d.id === member.id);
+                    if (def && def.imageUrl && !member.imageUrl && !member.imageManuallyCleared) {
+                        member.imageUrl = def.imageUrl;
+                    }
+                });
                 return parsed;
             } catch (err) {
                 console.error('Error loading saved data:', err);
@@ -1576,7 +1588,8 @@
                 <div class="flex flex-col sm:flex-row items-center gap-4 mb-5 pt-2">
                     <div class="w-28 h-28 shrink-0 rounded-2xl overflow-hidden border-[3px] border-anime-ink shadow-anime-sm bg-anime-pinkSoft">
                         ${hasImage
-                            ? `<img src="${escapeHTML(member.imageUrl)}" alt="${escapeHTML(member.name)}" class="w-full h-full object-cover">`
+                            ? `<img src="${escapeHTML(member.imageUrl)}" alt="${escapeHTML(member.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                               <div style="display:none;" class="w-full h-full">${createAnimeAvatar(member)}</div>`
                             : createAnimeAvatar(member)
                         }
                     </div>
@@ -1727,6 +1740,7 @@
 
         function clearCoverImage() {
             appState.heroCoverUrl = '';
+            appState.heroCoverManuallyCleared = true;
             saveState();
             renderHeroCover();
             closeModal('cover-modal');
@@ -1811,7 +1825,7 @@
                     member.role = document.getElementById('edit-member-role').value.trim();
                     member.skill = document.getElementById('edit-member-skill').value.trim();
                     member.imageUrl = document.getElementById('edit-member-image').value.trim();
-
+                    member.imageManuallyCleared = !member.imageUrl;
                     // If Member #7 is edited with a real name or skill, turn off mystery placeholder
                     if (member.id === 7 && (member.name !== 'สมาชิกคนที่ 7' || member.skill || member.imageUrl)) {
                         member.isMystery = false;
@@ -1863,7 +1877,9 @@
             if (coverForm) {
                 coverForm.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    appState.heroCoverUrl = document.getElementById('edit-cover-url').value.trim();
+                    const newUrl = document.getElementById('edit-cover-url').value.trim();
+                    appState.heroCoverUrl = newUrl;
+                    appState.heroCoverManuallyCleared = !newUrl;
                     saveState();
                     renderHeroCover();
                     closeModal('cover-modal');
