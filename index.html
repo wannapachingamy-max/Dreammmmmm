@@ -886,10 +886,11 @@
          * =====================================================================
          * DEFAULT PROJECT DATA CONFIGURATION
          * จัดเก็บข้อมูลรายการ 6 EP และสมาชิกทั้ง 7 คน (ตั้ม, พั้น, ครีม, เก็ท,
-         * การ์ตูน, กีต้าร์, สมาชิกคนที่ 7 รอเพิ่มข้อมูล)
+         * การ์ตูน, กีต้าร์, นิค)
          * =====================================================================
          */
-        const STORAGE_KEY = 'dream_world_vlog_data_v3';
+        const STORAGE_KEY = 'dream_world_vlog_data_v4';
+        const PREVIOUS_STORAGE_KEY = 'dream_world_vlog_data_v3';
 
         const DEFAULT_DATA = {
             heroCoverUrl: 'IMG_3751.jpeg',
@@ -969,8 +970,17 @@
                     id: 1,
                     number: 'NO.01',
                     name: 'ตั้ม',
-                    role: 'สมาชิกทีม DREAM WORLD VLOG',
-                    skill: '',
+                    role: 'Creative Ideation & Operational Support',
+                    skill: `- พัฒนาแนวคิดสร้างสรรค์ (Creative Ideation) – ร่วมเสนอไอเดีย แนวทาง และรูปแบบการนำเสนอผลงาน
+- วางแผนและกำหนดคอนเซปต์ (Concept Development) – ร่วมคิดและพัฒนาคอนเซปต์ให้สอดคล้องกับเป้าหมายของโปรเจกต์
+- ให้คำปรึกษาและแลกเปลี่ยนความคิดเห็น (Consultation & Brainstorming) – ให้คำแนะนำ แสดงความคิดเห็น และร่วมระดมสมองกับทีม
+- สนับสนุนการดำเนินงาน (Operational Support) – สามารถเข้าช่วยเหลือและรับผิดชอบงานในส่วนต่าง ๆ ตามความเหมาะสม
+
+ขอบเขตงานที่ไม่รับผิดชอบโดยตรง
+- การถ่ายภาพนิ่ง (Photography)
+- การบันทึกวิดีโอ (Videography)
+
+หมายเหตุ: ตั้มสามารถสนับสนุนงานได้หลากหลายด้าน ยกเว้นงานถ่ายภาพและบันทึกวิดีโอ โดยสามารถเรียกตัวเข้าร่วมช่วยเหลือในส่วนต่าง ๆ ของโปรเจกต์ได้ตามความเหมาะสม`,
                     imageUrl: 'IMG_3404.jpeg',
                     theme: 'pink',
                     hairColor: '#4A154B',
@@ -1006,8 +1016,11 @@
                     id: 3,
                     number: 'NO.03',
                     name: 'ครีม',
-                    role: 'สมาชิกทีม DREAM WORLD VLOG',
-                    skill: '',
+                    role: 'วาดภาพ • กราฟิก • ตัดต่อ • ครีเอทีฟ',
+                    skill: `1. วาดภาพ – วาดภาพประกอบและออกแบบตัวละคร
+2. ออกแบบ – ออกแบบกราฟิก โปสเตอร์ และองค์ประกอบภาพ
+3. ตัดต่อ – ตัดต่อคลิป ใส่เสียง เอฟเฟกต์และข้อความ
+4. ความคิดสร้างสรรค์ – คิดไอเดียและรูปแบบคอนเทนต์`,
                     imageUrl: '',
                     theme: 'blue',
                     hairColor: '#5C3A21',
@@ -1019,8 +1032,8 @@
                     id: 4,
                     number: 'NO.04',
                     name: 'เก็ท',
-                    role: 'สมาชิกทีม DREAM WORLD VLOG',
-                    skill: '',
+                    role: 'สายวาดรูป • ตัดต่อ • สายซิ่ง 🏍️',
+                    skill: `ความสามารถเค้าคือการวาดรูป คติประจำใจ วาดให้เก่งกลัวเมื่อวาน และตัดต่อได้นิดหน่อยและชอบขับรถเล่น ถึงจะขับที่ 100 กลัวโลก็ถือว่าเล่น แล้วก็ไม่แพ้อาหารอะไรแต่ไม่ชอบของกินมีกลิ่น หืนๆ สุดท้ายเป้าหมายคืออยากขับมอไซค์ ให้ได้ 600 กิโลรวมไปกลับสักครั้งในชีวิต`,
                     imageUrl: 'IMG_6624 (1).jpeg',
                     theme: 'orange',
                     hairColor: '#2E1F47',
@@ -1032,8 +1045,8 @@
                     id: 5,
                     number: 'NO.05',
                     name: 'การ์ตูน',
-                    role: 'สมาชิกทีม DREAM WORLD VLOG',
-                    skill: '',
+                    role: 'สายตัดต่อวิดีโอ (Video Editor)',
+                    skill: `ของเขา ถ้าเอาที่มั่นใจเลย ก็ตัดต่อ แต่ไม่รู้ว่ามันจะดูดีในสายตาคนอื่นไหมนะ นอกนั้นก็ไม่มีเลย`,
                     imageUrl: 'ตูน.jpeg',
                     theme: 'pink',
                     hairColor: '#831843',
@@ -1045,8 +1058,8 @@
                     id: 6,
                     number: 'NO.06',
                     name: 'กีต้าร์',
-                    role: 'สมาชิกทีม DREAM WORLD VLOG',
-                    skill: '',
+                    role: 'ตัดต่อ • วาดรูปจิบิตัวเล็ก',
+                    skill: `ตัดต่อได้นิดหน่อย วาดรูปเต็มตัวไม่ได้ ถ้าให้วาดพวกตัวเล็กวาดได้อยู่`,
                     imageUrl: 'ต้า.jpeg',
                     theme: 'blue',
                     hairColor: '#1E293B',
@@ -1057,16 +1070,16 @@
                 {
                     id: 7,
                     number: 'NO.07',
-                    name: 'สมาชิกคนที่ 7',
-                    role: 'รอเพิ่มข้อมูล • อาจจะเป็นคุณ!',
-                    skill: '',
+                    name: 'นิค',
+                    role: 'วาดรูป • ตัดต่อ • ซัพพอร์ตทีม',
+                    skill: `วาดรูปกับงานตัดต่อและช่วยงานอื่นๆ พอที่พอทำได้นิดหน่อย`,
                     imageUrl: '',
-                    theme: 'mystery',
-                    hairColor: '#FF4D94',
+                    theme: 'yellow',
+                    hairColor: '#3B2F63',
                     shirtColor: '#FFD43B',
-                    bg: '#FFF0F7',
-                    emoji: '❓',
-                    isMystery: true
+                    bg: '#FFF6CC',
+                    emoji: '🌟',
+                    isMystery: false
                 }
             ]
         };
@@ -1095,11 +1108,35 @@
 
         /**
          * Loads saved state from localStorage safely with fallback to DEFAULT_DATA.
+         * Also migrates any locally uploaded data:image photos from v3 if present.
          */
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+                if (!raw) {
+                    const fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                    // Preserve any user-uploaded base64 photos or edited episodes from previous storage version
+                    const prevRaw = localStorage.getItem(PREVIOUS_STORAGE_KEY);
+                    if (prevRaw) {
+                        try {
+                            const prev = JSON.parse(prevRaw);
+                            if (prev.heroCoverUrl && prev.heroCoverUrl.startsWith('data:image')) {
+                                fresh.heroCoverUrl = prev.heroCoverUrl;
+                            }
+                            if (Array.isArray(prev.team)) {
+                                fresh.team.forEach((member) => {
+                                    const oldM = prev.team.find(m => m.id === member.id);
+                                    if (oldM && oldM.imageUrl && oldM.imageUrl.startsWith('data:image')) {
+                                        member.imageUrl = oldM.imageUrl;
+                                    }
+                                });
+                            }
+                        } catch (migrateErr) {
+                            console.warn('Migration skipped:', migrateErr);
+                        }
+                    }
+                    return fresh;
+                }
                 const parsed = JSON.parse(raw);
                 if (!Array.isArray(parsed.episodes) || !Array.isArray(parsed.team)) {
                     return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -1428,7 +1465,7 @@
         }
 
         /**
-         * Formats multi-line member skills cleanly (highlights bullet titles before ":").
+         * Formats multi-line member skills cleanly (highlights bullet/numbered titles before ":" or "–").
          */
         function formatSkillHTML(skillText, isFullView) {
             const lines = skillText.split('\n').map(l => l.trim());
@@ -1436,22 +1473,28 @@
 
             lines.forEach((line) => {
                 if (!line) return;
-                if (line.startsWith('-') || line.startsWith('•')) {
-                    const clean = line.replace(/^[-•]\s*/, '');
-                    const colonIdx = clean.indexOf(':');
-                    if (colonIdx !== -1) {
-                        const title = clean.slice(0, colonIdx).trim();
-                        const detail = clean.slice(colonIdx + 1).trim();
+                const isBullet = /^[-•]\s*/.test(line);
+                const numberMatch = line.match(/^(\d+\.)\s*(.*)$/);
+
+                if (isBullet || numberMatch) {
+                    const marker = numberMatch ? numberMatch[1] : '✦';
+                    const clean = numberMatch ? numberMatch[2] : line.replace(/^[-•]\s*/, '');
+                    const sepMatch = clean.match(/^(.+?)\s*([:–-])\s+(.+)$/);
+
+                    if (sepMatch) {
+                        const title = sepMatch[1].trim();
+                        const sep = sepMatch[2];
+                        const detail = sepMatch[3].trim();
                         html += `
                             <li class="flex items-start gap-1.5 ${isFullView ? 'text-sm py-1' : 'text-[11px] py-0.5'} leading-snug">
-                                <span class="text-anime-pink font-bold mt-0.5">✦</span>
-                                <span><strong class="text-anime-pink font-semibold">${escapeHTML(title)} :</strong> ${escapeHTML(detail)}</span>
+                                <span class="text-anime-pink font-bold mt-0.5 shrink-0">${escapeHTML(marker)}</span>
+                                <span><strong class="text-anime-pink font-semibold">${escapeHTML(title)} ${escapeHTML(sep)}</strong> ${escapeHTML(detail)}</span>
                             </li>
                         `;
                     } else {
                         html += `
                             <li class="flex items-start gap-1.5 ${isFullView ? 'text-sm py-1' : 'text-[11px] py-0.5'} leading-snug">
-                                <span class="text-anime-pink font-bold mt-0.5">✦</span>
+                                <span class="text-anime-pink font-bold mt-0.5 shrink-0">${escapeHTML(marker)}</span>
                                 <span>${escapeHTML(clean)}</span>
                             </li>
                         `;
