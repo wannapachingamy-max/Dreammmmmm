@@ -315,12 +315,6 @@
                                 </text>
                             </g>
                         </svg>
-
-                        <!-- Quick Button to Upload/Change Cover Image -->
-                        <button onclick="openCoverModal()" class="absolute bottom-3 right-3 bg-white/95 hover:bg-anime-yellow text-anime-ink text-xs font-display font-semibold px-3.5 py-2 rounded-full border-2 border-anime-ink shadow-anime-sm transition-all flex items-center gap-1.5">
-                            <span>🖼️</span>
-                            <span>เปลี่ยนภาพปก</span>
-                        </button>
                     </div>
 
                     <!-- Floating Kawaii Badges -->
@@ -465,7 +459,6 @@
                 </h2>
                 <p class="mt-3 text-anime-ink/80 max-w-2xl mx-auto text-sm sm:text-base">
                     แบ่งเป็น <strong class="text-anime-orange">Short Form 3 EP</strong> (ไฮไลต์ความสนุกกระชับฉับไว) และ <strong class="text-sky-600">Long Form 3 EP</strong> (รายการพาเที่ยวเต็มอิ่มพร้อมบทสัมภาษณ์)
-                    <br class="hidden sm:inline"> สามารถกดปุ่มแก้ไขเพื่อใส่ภาพปกและลิงก์วิดีโอในอนาคตได้ทันที!
                 </p>
 
                 <!-- Filter Tabs -->
@@ -610,20 +603,12 @@
                     สมาชิกในทีม <span class="text-anime-pink">ทั้ง 7 คน</span> 👯‍♀️✨
                 </h2>
                 <p class="mt-3 text-anime-ink/80 max-w-2xl mx-auto text-sm sm:text-base">
-                    ทำความรู้จักกับเหล่าสมาชิกร่วมทริปสุดป่วน! กดปุ่ม <span class="font-semibold text-anime-pink">✏️ แก้ไขข้อมูล</span> บนการ์ดแต่ละคนเพื่อเพิ่มรูปภาพและกรอกความสามารถได้เลย
+                    ทำความรู้จักกับเหล่าสมาชิกร่วมทริปสุดป่วนทั้ง 7 คน! กดที่การ์ดเพื่อดูโปรไฟล์และความสามารถแบบเต็มๆ ได้เลย ✨
                 </p>
             </div>
 
             <!-- Team Grid (All 7 Members Rendered Here) -->
             <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
-
-            <!-- Reset Saved Customizations Control -->
-            <div class="mt-10 text-center">
-                <button onclick="openResetConfirm()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-display text-anime-ink/60 hover:text-anime-pink underline underline-offset-4 transition-colors">
-                    <span>↺</span>
-                    <span>รีเซ็ตข้อมูลสมาชิกและวิดีโอกลับเป็นค่าเริ่มต้น</span>
-                </button>
-            </div>
         </div>
     </section>
 
@@ -881,20 +866,47 @@
     <!-- ===================================================================== -->
     <!-- COMPLETE SELF-CONTAINED APPLICATION LOGIC                             -->
     <!-- ===================================================================== -->
+    <!-- INTERACTIVE VIEW MODALS (SHOWCASE ONLY)                               -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. Member Full Profile Detail Modal -->
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-anime-ink/65 backdrop-blur-sm">
+        <div class="bg-white border-[4px] border-anime-ink rounded-[2rem] shadow-anime-lg w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 relative animate-pop-in">
+            <button onclick="closeModal('profile-modal')" aria-label="ปิดหน้าต่างโปรไฟล์" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-anime-pinkSoft border-2 border-anime-ink flex items-center justify-center font-bold hover:bg-anime-yellow transition-colors z-10">✕</button>
+            <div id="profile-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- 2. Video Preview / Player Modal -->
+    <div id="player-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-anime-ink/75 backdrop-blur-sm">
+        <div class="bg-white border-[4px] border-anime-ink rounded-[2rem] shadow-anime-lg w-full max-w-2xl p-5 sm:p-6 relative animate-pop-in">
+            <button onclick="closePlayerModal()" aria-label="ปิดหน้าต่างเล่นวิดีโอ" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-anime-pinkSoft border-2 border-anime-ink flex items-center justify-center font-bold hover:bg-anime-yellow transition-colors z-10">✕</button>
+            <div class="mb-3 pr-10">
+                <span id="player-badge" class="inline-block text-xs font-display font-bold px-3 py-1 rounded-full border-2 border-anime-ink mb-1.5"></span>
+                <h3 id="player-title" class="font-display font-bold text-xl sm:text-2xl text-anime-ink"></h3>
+            </div>
+            <div id="player-content" class="rounded-2xl overflow-hidden border-[3px] border-anime-ink bg-anime-pinkSoft/50 aspect-video flex flex-col items-center justify-center text-center p-6"></div>
+            <p id="player-desc" class="mt-3 text-sm text-anime-ink/80"></p>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2 bg-anime-ink text-white font-display text-sm px-5 py-3 rounded-full border-2 border-anime-yellow shadow-anime">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETE SELF-CONTAINED APPLICATION LOGIC (SHOWCASE MODE)             -->
+    <!-- ===================================================================== -->
     <script>
         /**
          * =====================================================================
-         * DEFAULT PROJECT DATA CONFIGURATION
-         * จัดเก็บข้อมูลรายการ 6 EP และสมาชิกทั้ง 7 คน (ตั้ม, พั้น, ครีม, เก็ท,
-         * การ์ตูน, กีต้าร์, นิค)
+         * PROJECT DATA CONFIGURATION
+         * แก้ไขชื่อไฟล์รูปภาพ ลิงก์วิดีโอ หรือข้อมูลสมาชิกได้โดยตรงที่ตัวแปรนี้
          * =====================================================================
          */
-        const STORAGE_KEY = 'dream_world_vlog_data_v4';
-        const PREVIOUS_STORAGE_KEY = 'dream_world_vlog_data_v3';
-
-        const DEFAULT_DATA = {
+        const PROJECT_DATA = {
             heroCoverUrl: 'IMG_3751.jpeg',
-            heroCoverManuallyCleared: false,
             episodes: [
                 // Short Form (3 EP)
                 {
@@ -1084,17 +1096,16 @@
             ]
         };
 
-        // Active Application State
-        let appState = loadState();
+        // Active UI State
         let currentFilter = 'all';
         let toastTimer = null;
 
         /* =================================================================== */
-        /* UTILITY & STORAGE FUNCTIONS                                         */
+        /* UTILITY FUNCTIONS                                                   */
         /* =================================================================== */
 
         /**
-         * Safely escapes HTML special characters to prevent XSS.
+         * Safely escapes HTML special characters.
          */
         function escapeHTML(str) {
             if (str === null || str === undefined) return '';
@@ -1104,73 +1115,6 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
-        }
-
-        /**
-         * Loads saved state from localStorage safely with fallback to DEFAULT_DATA.
-         * Also migrates any locally uploaded data:image photos from v3 if present.
-         */
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) {
-                    const fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
-                    // Preserve any user-uploaded base64 photos or edited episodes from previous storage version
-                    const prevRaw = localStorage.getItem(PREVIOUS_STORAGE_KEY);
-                    if (prevRaw) {
-                        try {
-                            const prev = JSON.parse(prevRaw);
-                            if (prev.heroCoverUrl && prev.heroCoverUrl.startsWith('data:image')) {
-                                fresh.heroCoverUrl = prev.heroCoverUrl;
-                            }
-                            if (Array.isArray(prev.team)) {
-                                fresh.team.forEach((member) => {
-                                    const oldM = prev.team.find(m => m.id === member.id);
-                                    if (oldM && oldM.imageUrl && oldM.imageUrl.startsWith('data:image')) {
-                                        member.imageUrl = oldM.imageUrl;
-                                    }
-                                });
-                            }
-                        } catch (migrateErr) {
-                            console.warn('Migration skipped:', migrateErr);
-                        }
-                    }
-                    return fresh;
-                }
-                const parsed = JSON.parse(raw);
-                if (!Array.isArray(parsed.episodes) || !Array.isArray(parsed.team)) {
-                    return JSON.parse(JSON.stringify(DEFAULT_DATA));
-                }
-                // Apply default IMG_3751.jpeg cover if not manually cleared by user
-                if (!parsed.heroCoverUrl && !parsed.heroCoverManuallyCleared) {
-                    parsed.heroCoverUrl = DEFAULT_DATA.heroCoverUrl;
-                }
-                // Apply default member photo filenames if not set or manually cleared
-                parsed.team.forEach((member) => {
-                    const def = DEFAULT_DATA.team.find(d => d.id === member.id);
-                    if (def && def.imageUrl && !member.imageUrl && !member.imageManuallyCleared) {
-                        member.imageUrl = def.imageUrl;
-                    }
-                });
-                return parsed;
-            } catch (err) {
-                console.error('Error loading saved data:', err);
-                return JSON.parse(JSON.stringify(DEFAULT_DATA));
-            }
-        }
-
-        /**
-         * Saves current state into localStorage safely.
-         */
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-                return true;
-            } catch (err) {
-                console.error('Error saving state:', err);
-                showToast('พื้นที่จัดเก็บในเบราว์เซอร์เต็ม แนะนำให้ใช้รูปขนาดเล็กลงหรือวางลิงก์ URL นะครับ');
-                return false;
-            }
         }
 
         /**
@@ -1214,45 +1158,6 @@
             }
         }
 
-        /**
-         * Resizes uploaded image file via offscreen canvas so mobile photos fit smoothly in localStorage.
-         */
-        function resizeImageFile(file, maxSize, callback) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    try {
-                        let w = img.width;
-                        let h = img.height;
-                        if (w > maxSize || h > maxSize) {
-                            if (w > h) {
-                                h = Math.round((h * maxSize) / w);
-                                w = maxSize;
-                            } else {
-                                w = Math.round((w * maxSize) / h);
-                                h = maxSize;
-                            }
-                        }
-                        const canvas = document.createElement('canvas');
-                        canvas.width = w;
-                        canvas.height = h;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, w, h);
-                        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-                        callback(compressedDataUrl);
-                    } catch (err) {
-                        callback(e.target.result);
-                    }
-                };
-                img.onerror = function() {
-                    showToast('ไฟล์รูปภาพไม่ถูกต้อง กรุณาลองเลือกใหม่อีกครั้ง');
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
         /* =================================================================== */
         /* RENDER HERO COVER                                                   */
         /* =================================================================== */
@@ -1261,8 +1166,8 @@
             const defaultSvg = document.getElementById('hero-default-svg');
             if (!customImg || !defaultSvg) return;
 
-            if (appState.heroCoverUrl && appState.heroCoverUrl.trim()) {
-                customImg.src = appState.heroCoverUrl.trim();
+            if (PROJECT_DATA.heroCoverUrl && PROJECT_DATA.heroCoverUrl.trim()) {
+                customImg.src = PROJECT_DATA.heroCoverUrl.trim();
                 customImg.classList.remove('hidden');
                 defaultSvg.classList.add('hidden');
             } else {
@@ -1314,7 +1219,7 @@
                 blue: { shadow: 'shadow-anime-blue', badge: 'bg-anime-blue text-white', bg: 'from-anime-blueSoft via-sky-100 to-anime-pinkSoft' }
             };
 
-            appState.episodes.forEach((ep) => {
+            PROJECT_DATA.episodes.forEach((ep) => {
                 const st = accentStyles[ep.accent] || accentStyles.pink;
                 const hasThumb = Boolean(ep.thumbUrl && ep.thumbUrl.trim());
                 const hasVideo = Boolean(ep.videoUrl && ep.videoUrl.trim());
@@ -1328,7 +1233,7 @@
                             ${hasThumb
                                 ? `<img src="${escapeHTML(ep.thumbUrl)}" alt="${escapeHTML(ep.title)}" class="w-full h-full object-cover absolute inset-0 group-hover:scale-105 transition-transform duration-500" onerror="this.remove()">`
                                 : `<div class="text-4xl sm:text-5xl mb-2 group-hover:scale-110 transition-transform">${ep.emoji || '🎬'}</div>
-                                   <span class="font-display font-semibold text-xs text-anime-ink/75 bg-white/85 px-3 py-1 rounded-full border border-anime-ink/20">พื้นที่ใส่ภาพปก & วิดีโอ</span>`
+                                   <span class="font-display font-semibold text-xs text-anime-ink/75 bg-white/85 px-3 py-1 rounded-full border border-anime-ink/20">COMING SOON ✨</span>`
                             }
                             <span class="absolute top-2.5 left-2.5 ${st.badge} font-display font-bold text-[11px] px-3 py-0.5 rounded-full border-2 border-anime-ink shadow-anime-sm">
                                 ${escapeHTML(ep.epNumber)}
@@ -1347,12 +1252,9 @@
                             ${escapeHTML(ep.desc)}
                         </p>
                     </div>
-                    <div class="grid grid-cols-2 gap-2 pt-2 border-t-2 border-dashed border-anime-pinkSoft">
-                        <button onclick="openPlayerModal('${ep.id}')" class="py-2 px-3 rounded-xl bg-anime-pink hover:bg-pink-500 text-white border-2 border-anime-ink font-display font-semibold text-xs shadow-anime-sm transition-all">
-                            ${hasVideo ? '▶ ดูวิดีโอ' : '▶ ดูตัวอย่าง'}
-                        </button>
-                        <button onclick="openEpisodeModal('${ep.id}')" class="py-2 px-3 rounded-xl bg-anime-yellowSoft hover:bg-anime-yellow text-anime-ink border-2 border-anime-ink font-display font-semibold text-xs transition-colors">
-                            + ใส่ปก/วิดีโอ
+                    <div class="pt-2 border-t-2 border-dashed border-anime-pinkSoft">
+                        <button onclick="openPlayerModal('${ep.id}')" class="w-full py-2.5 px-4 rounded-xl bg-anime-pink hover:bg-pink-500 text-white border-2 border-anime-ink font-display font-semibold text-xs sm:text-sm shadow-anime-sm transition-all">
+                            ${hasVideo ? '▶ รับชมวิดีโอ' : '▶ ดูรายละเอียดตอน'}
                         </button>
                     </div>
                 `;
@@ -1369,56 +1271,30 @@
         /* =================================================================== */
 
         /**
-         * Creates a custom kawaii Japanese chibi anime SVG avatar for each member.
+         * Creates a custom kawaii Japanese chibi anime SVG avatar as fallback.
          */
         function createAnimeAvatar(member) {
-            // Mystery silhouette card for Member #7
-            if (member.isMystery) {
-                return `
-                    <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="200" height="200" fill="${member.bg || '#FFF0F7'}"/>
-                        <circle cx="100" cy="100" r="78" fill="#FFFFFF" stroke="#FF85B8" stroke-width="3" stroke-dasharray="8 6"/>
-                        <circle cx="100" cy="84" r="32" fill="#FFD1E8" stroke="#4A154B" stroke-width="3.5"/>
-                        <path d="M52,162 C52,128 74,116 100,116 C126,116 148,128 148,162" fill="#FF85B8" stroke="#4A154B" stroke-width="3.5"/>
-                        <text x="100" y="96" text-anchor="middle" font-family="Mitr, sans-serif" font-weight="700" font-size="38" fill="#FF4D94">?</text>
-                        <text x="160" y="45" font-size="20">✨</text>
-                        <text x="30" y="55" font-size="18">💖</text>
-                    </svg>
-                `;
-            }
-
-            // Custom Kawaii Chibi Avatar for พั้น (Bun with pink/white scrunchie, cream cardigan, peace sign)
+            // Custom Kawaii Chibi Avatar for พั้น
             if (member.customAvatar === 'punch') {
                 return `
                     <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                         <rect width="200" height="200" fill="#FFF6CC"/>
                         <circle cx="100" cy="108" r="78" fill="#FFFFFF" opacity="0.7"/>
-                        <!-- Sparkles -->
                         <text x="24" y="44" font-size="18">✨</text>
                         <text x="158" y="48" font-size="18">🌸</text>
-                        <!-- Hair Back & Bun -->
                         <circle cx="122" cy="40" r="21" fill="#3B2820" stroke="#4A154B" stroke-width="3.5"/>
-                        <!-- Cute Pink & White Scrunchie -->
                         <ellipse cx="121" cy="48" rx="22" ry="9" transform="rotate(14 121 48)" fill="#FF9BC4" stroke="#4A154B" stroke-width="3"/>
                         <ellipse cx="124" cy="41" rx="18" ry="8" transform="rotate(14 124 41)" fill="#FFFFFF" stroke="#4A154B" stroke-width="3"/>
-                        <!-- Fluffy Hair Dome -->
                         <path d="M50,108 C46,66 72,44 100,44 C128,44 154,66 150,108 C150,132 136,144 100,144 C64,144 50,132 50,108 Z" fill="#3B2820" stroke="#4A154B" stroke-width="3.5"/>
-                        <!-- Cream Cardigan & White Inner Tee -->
                         <path d="M44,195 C46,154 70,140 100,140 C130,140 154,154 156,195 Z" fill="#E8DCC8" stroke="#4A154B" stroke-width="3.5"/>
                         <path d="M76,142 L100,185 L124,142 Z" fill="#FFFFFF" stroke="#4A154B" stroke-width="3"/>
-                        <!-- Cute Rounded Face -->
                         <ellipse cx="100" cy="104" rx="41" ry="37" fill="#FFE6D5" stroke="#4A154B" stroke-width="3.5"/>
-                        <!-- Soft Wispy Bangs -->
                         <path d="M62,92 C66,68 84,60 100,62 C116,60 134,68 138,92 C128,78 114,76 100,82 C86,76 72,78 62,92 Z" fill="#3B2820"/>
-                        <!-- Happy Smiling Anime Eyes -->
                         <path d="M75,102 Q83,94 91,102" fill="none" stroke="#4A154B" stroke-width="3.5" stroke-linecap="round"/>
                         <path d="M109,102 Q117,94 125,102" fill="none" stroke="#4A154B" stroke-width="3.5" stroke-linecap="round"/>
-                        <!-- Rosy Cheeks -->
                         <ellipse cx="72" cy="112" rx="9" ry="5" fill="#FF85B8" opacity="0.65"/>
                         <ellipse cx="128" cy="112" rx="9" ry="5" fill="#FF85B8" opacity="0.65"/>
-                        <!-- Sweet Smile -->
                         <path d="M88,118 Q100,129 112,118" fill="none" stroke="#4A154B" stroke-width="3.5" stroke-linecap="round"/>
-                        <!-- Peace Sign Hand (Chibi) -->
                         <g transform="translate(52, 125) rotate(-10)">
                             <rect x="6" y="-8" width="8" height="24" rx="4" transform="rotate(-14 10 4)" fill="#FFE6D5" stroke="#4A154B" stroke-width="3"/>
                             <rect x="16" y="-10" width="8" height="25" rx="4" transform="rotate(14 20 4)" fill="#FFE6D5" stroke="#4A154B" stroke-width="3"/>
@@ -1428,7 +1304,7 @@
                 `;
             }
 
-            // Standard Cute Chibi Anime Avatar for Members 1, 3, 4, 5, 6
+            // Standard Cute Chibi Anime Avatar
             const hair = member.hairColor || '#4A154B';
             const shirt = member.shirtColor || '#FF4D94';
             const bg = member.bg || '#FFE4F0';
@@ -1438,26 +1314,18 @@
                 <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                     <rect width="200" height="200" fill="${bg}"/>
                     <circle cx="100" cy="108" r="76" fill="#FFFFFF" opacity="0.72"/>
-                    <!-- Hair Back -->
                     <circle cx="100" cy="88" r="46" fill="${hair}" stroke="#4A154B" stroke-width="3.5"/>
-                    <!-- Shoulders & Outfit -->
                     <path d="M48,194 C50,152 72,140 100,140 C128,140 150,152 152,194 Z" fill="${shirt}" stroke="#4A154B" stroke-width="3.5"/>
                     <path d="M84,141 L100,158 L116,141" fill="#FFFFFF" stroke="#4A154B" stroke-width="3"/>
-                    <!-- Face -->
                     <circle cx="100" cy="100" r="36" fill="#FFE8D6" stroke="#4A154B" stroke-width="3.5"/>
-                    <!-- Anime Bangs -->
                     <path d="M62,92 C66,60 85,52 100,52 C115,52 134,60 138,92 C128,76 116,74 105,86 C98,74 86,74 78,86 C70,76 66,82 62,92 Z" fill="${hair}" stroke="#4A154B" stroke-width="3"/>
-                    <!-- Kawaii Sparkling Eyes -->
                     <circle cx="85" cy="102" r="5.5" fill="#4A154B"/>
                     <circle cx="83" cy="100" r="2" fill="#FFFFFF"/>
                     <circle cx="115" cy="102" r="5.5" fill="#4A154B"/>
                     <circle cx="113" cy="100" r="2" fill="#FFFFFF"/>
-                    <!-- Blush Cheeks -->
                     <ellipse cx="74" cy="112" rx="7" ry="4" fill="#FF85B8" opacity="0.65"/>
                     <ellipse cx="126" cy="112" rx="7" ry="4" fill="#FF85B8" opacity="0.65"/>
-                    <!-- Cheerful Smile -->
                     <path d="M90,116 Q100,126 110,116" fill="none" stroke="#4A154B" stroke-width="3.2" stroke-linecap="round"/>
-                    <!-- Floating Emblem -->
                     <text x="158" y="44" font-size="22">${sparkle}</text>
                     <text x="24" y="48" font-size="16">✦</text>
                 </svg>
@@ -1508,7 +1376,7 @@
         }
 
         /**
-         * Renders all 7 team members into #team-grid.
+         * Renders all 7 team members into #team-grid (showcase view).
          */
         function renderTeam() {
             const grid = document.getElementById('team-grid');
@@ -1516,44 +1384,39 @@
             grid.innerHTML = '';
 
             const themeMap = {
-                pink: { shadow: 'shadow-anime-pink', badge: 'bg-anime-pink text-white', border: 'border-anime-pinkLight' },
-                yellow: { shadow: 'shadow-anime-yellow', badge: 'bg-anime-yellow text-anime-ink', border: 'border-anime-yellow' },
-                blue: { shadow: 'shadow-anime-blue', badge: 'bg-anime-blue text-white', border: 'border-anime-blue' },
-                orange: { shadow: 'shadow-anime-orange', badge: 'bg-anime-orange text-white', border: 'border-anime-orange' },
-                mystery: { shadow: 'shadow-anime', badge: 'bg-anime-ink text-anime-yellow', border: 'border-anime-pink' }
+                pink: { shadow: 'shadow-anime-pink', badge: 'bg-anime-pink text-white' },
+                yellow: { shadow: 'shadow-anime-yellow', badge: 'bg-anime-yellow text-anime-ink' },
+                blue: { shadow: 'shadow-anime-blue', badge: 'bg-anime-blue text-white' },
+                orange: { shadow: 'shadow-anime-orange', badge: 'bg-anime-orange text-white' }
             };
 
-            appState.team.forEach((member) => {
+            PROJECT_DATA.team.forEach((member) => {
                 const st = themeMap[member.theme] || themeMap.pink;
                 const hasImage = Boolean(member.imageUrl && member.imageUrl.trim());
                 const hasSkill = Boolean(member.skill && member.skill.trim());
                 const isLongSkill = hasSkill && member.skill.length > 90;
 
                 const card = document.createElement('div');
-                card.className = `group bg-white border-[3px] border-anime-ink rounded-[1.8rem] p-4 ${st.shadow} hover:-translate-y-1.5 transition-all flex flex-col justify-between ${member.isMystery ? 'bg-gradient-to-b from-white to-anime-pinkSoft/70' : ''}`;
+                card.className = `group bg-white border-[3px] border-anime-ink rounded-[1.8rem] p-4 ${st.shadow} hover:-translate-y-1.5 transition-all flex flex-col justify-between`;
 
                 card.innerHTML = `
                     <div>
-                        <!-- Top Row: Member Number & Quick Edit Button -->
+                        <!-- Top Row: Member Number & Decorative Emoji -->
                         <div class="flex items-center justify-between mb-3">
                             <span class="${st.badge} font-display font-bold text-xs px-3 py-0.5 rounded-full border-2 border-anime-ink shadow-anime-sm">
                                 ${escapeHTML(member.number)}
                             </span>
-                            <button onclick="openMemberModal(${member.id})" class="w-8 h-8 rounded-full bg-anime-cream hover:bg-anime-yellow border-2 border-anime-ink flex items-center justify-center text-xs transition-colors" title="แก้ไขข้อมูลสมาชิก">
-                                ✏️
-                            </button>
+                            <span class="w-8 h-8 rounded-full bg-anime-pinkSoft border-2 border-anime-ink flex items-center justify-center text-sm">
+                                ${member.emoji || '✨'}
+                            </span>
                         </div>
 
-                        <!-- Avatar / Uploaded Real Photo -->
+                        <!-- Avatar / Member Photo -->
                         <div onclick="openProfileModal(${member.id})" class="cursor-pointer relative aspect-square rounded-2xl overflow-hidden border-[3px] border-anime-ink mb-3.5 bg-anime-pinkSoft">
                             ${hasImage
                                 ? `<img src="${escapeHTML(member.imageUrl)}" alt="${escapeHTML(member.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                                    <div style="display:none;" class="w-full h-full">${createAnimeAvatar(member)}</div>`
                                 : createAnimeAvatar(member)
-                            }
-                            ${member.isMystery
-                                ? `<div class="absolute bottom-2 inset-x-2 text-center bg-anime-yellow/95 border-2 border-anime-ink rounded-full py-0.5 text-[11px] font-display font-bold text-anime-ink">รอเพิ่มข้อมูล ✨</div>`
-                                : ''
                             }
                         </div>
 
@@ -1561,34 +1424,28 @@
                         <div class="text-center mb-3">
                             <h3 class="font-display font-bold text-xl text-anime-ink flex items-center justify-center gap-1.5">
                                 <span>${escapeHTML(member.name)}</span>
-                                <span class="text-base">${member.emoji || '✨'}</span>
                             </h3>
                             <p class="text-xs font-medium text-anime-pink mt-0.5 line-clamp-1">
                                 ${escapeHTML(member.role || 'ทีม DREAM WORLD VLOG')}
                             </p>
                         </div>
 
-                        <!-- Skill Box (Editable Slot) -->
-                        <div class="rounded-2xl border-2 ${hasSkill ? 'border-anime-pinkLight bg-anime-cream/80' : 'border-dashed border-anime-ink/30 bg-anime-cream/50'} p-3 mb-3">
+                        <!-- Skill Box -->
+                        <div class="rounded-2xl border-2 border-anime-pinkLight bg-anime-cream/80 p-3 mb-3">
                             <div class="flex items-center justify-between mb-1.5">
                                 <span class="font-display font-semibold text-[11px] text-anime-ink/70 uppercase tracking-wide">🌟 ความสามารถ</span>
-                                ${isLongSkill ? `<button onclick="openProfileModal(${member.id})" class="text-[11px] font-display font-semibold text-anime-pink hover:underline">ดูเต็มๆ ↗</button>` : ''}
                             </div>
                             ${hasSkill
                                 ? `<div class="${isLongSkill ? 'max-h-36 overflow-y-auto pr-1' : ''}">${formatSkillHTML(member.skill, false)}</div>`
-                                : `<p class="text-xs text-anime-ink/50 italic text-center py-2">เว้นช่องความสามารถไว้สำหรับกรอกข้อมูลภายหลัง</p>`
+                                : `<p class="text-xs text-anime-ink/50 italic text-center py-2">รออัปเดตข้อมูลเร็วๆ นี้ ✨</p>`
                             }
                         </div>
                     </div>
 
-                    <!-- Card Action Buttons -->
-                    <div class="flex gap-2">
-                        ${isLongSkill
-                            ? `<button onclick="openProfileModal(${member.id})" class="flex-1 py-2 px-3 rounded-xl bg-anime-pink hover:bg-pink-500 text-white border-2 border-anime-ink font-display font-semibold text-xs shadow-anime-sm transition-all">✨ ดูเต็มๆ</button>`
-                            : ''
-                        }
-                        <button onclick="openMemberModal(${member.id})" class="${isLongSkill ? 'px-3' : 'w-full'} py-2 rounded-xl bg-anime-yellowSoft hover:bg-anime-yellow text-anime-ink border-2 border-anime-ink font-display font-semibold text-xs transition-colors">
-                            ${hasSkill ? '✏️ แก้ไข' : '✏️ เพิ่มรูป & ความสามารถ'}
+                    <!-- View Full Profile Button -->
+                    <div>
+                        <button onclick="openProfileModal(${member.id})" class="w-full py-2 px-3 rounded-xl bg-anime-pink hover:bg-pink-500 text-white border-2 border-anime-ink font-display font-semibold text-xs shadow-anime-sm transition-all">
+                            ✨ ดูโปรไฟล์เต็มๆ
                         </button>
                     </div>
                 `;
@@ -1598,7 +1455,7 @@
         }
 
         /* =================================================================== */
-        /* MODAL HANDLERS                                                      */
+        /* VIEW MODAL HANDLERS                                                 */
         /* =================================================================== */
 
         function openModal(modalId) {
@@ -1617,9 +1474,9 @@
             document.body.style.overflow = '';
         }
 
-        // Open Full Character Profile Modal
+        // Open Full Character Profile Modal (Showcase Only)
         function openProfileModal(memberId) {
-            const member = appState.team.find(m => m.id === memberId);
+            const member = PROJECT_DATA.team.find(m => m.id === memberId);
             if (!member) return;
             const body = document.getElementById('profile-modal-body');
             if (!body) return;
@@ -1651,82 +1508,28 @@
                     <h4 class="font-display font-bold text-sm text-anime-ink mb-2">🌟 ความสามารถพิเศษ & จุดเด่น</h4>
                     ${hasSkill
                         ? formatSkillHTML(member.skill, true)
-                        : `<p class="text-sm text-anime-ink/60 italic py-2">ยังไม่ได้กรอกข้อมูลความสามารถ กดปุ่มแก้ไขด้านล่างเพื่อเพิ่มข้อมูลได้เลย!</p>`
+                        : `<p class="text-sm text-anime-ink/60 italic py-2">รออัปเดตข้อมูลเร็วๆ นี้ ✨</p>`
                     }
                 </div>
 
-                <div class="flex gap-2.5">
-                    <button onclick="closeModal('profile-modal'); openMemberModal(${member.id});" class="flex-1 bg-anime-pink hover:bg-pink-500 text-white font-display font-semibold py-2.5 rounded-2xl border-2 border-anime-ink shadow-anime-sm transition-all">
-                        ✏️ แก้ไขข้อมูล / เปลี่ยนรูป
-                    </button>
-                    <button onclick="closeModal('profile-modal')" class="px-5 bg-anime-cream hover:bg-gray-100 font-display font-medium py-2.5 rounded-2xl border-2 border-anime-ink">
-                        ปิด
-                    </button>
-                </div>
+                <button onclick="closeModal('profile-modal')" class="w-full bg-anime-pink hover:bg-pink-500 text-white font-display font-semibold py-2.5 rounded-2xl border-2 border-anime-ink shadow-anime-sm transition-all">
+                    ปิดหน้าต่าง
+                </button>
             `;
 
             openModal('profile-modal');
         }
 
-        // Open Member Editor Modal
-        function openMemberModal(memberId) {
-            const member = appState.team.find(m => m.id === memberId);
-            if (!member) return;
-
-            document.getElementById('edit-member-id').value = member.id;
-            document.getElementById('edit-member-name').value = member.name || '';
-            document.getElementById('edit-member-role').value = member.role || '';
-            document.getElementById('edit-member-skill').value = member.skill || '';
-            document.getElementById('edit-member-image').value = member.imageUrl || '';
-            document.getElementById('edit-member-file').value = '';
-
-            const previewWrap = document.getElementById('edit-member-preview-wrap');
-            const previewImg = document.getElementById('edit-member-preview');
-            if (member.imageUrl && member.imageUrl.trim()) {
-                previewImg.src = member.imageUrl.trim();
-                previewWrap.classList.remove('hidden');
-                previewWrap.classList.add('flex');
-            } else {
-                previewWrap.classList.add('hidden');
-                previewWrap.classList.remove('flex');
-            }
-
-            openModal('member-modal');
-        }
-
-        function clearEditMemberImage() {
-            document.getElementById('edit-member-image').value = '';
-            document.getElementById('edit-member-file').value = '';
-            const previewWrap = document.getElementById('edit-member-preview-wrap');
-            previewWrap.classList.add('hidden');
-            previewWrap.classList.remove('flex');
-        }
-
-        // Open Episode Editor Modal
-        function openEpisodeModal(epId) {
-            const ep = appState.episodes.find(e => e.id === epId);
-            if (!ep) return;
-
-            document.getElementById('edit-ep-id').value = ep.id;
-            document.getElementById('edit-ep-badge').textContent = `${ep.epNumber} • ${ep.type === 'short' ? 'Short Form' : 'Long Form'}`;
-            document.getElementById('edit-ep-title').value = ep.title || '';
-            document.getElementById('edit-ep-desc').value = ep.desc || '';
-            document.getElementById('edit-ep-thumb').value = ep.thumbUrl || '';
-            document.getElementById('edit-ep-video').value = ep.videoUrl || '';
-
-            openModal('episode-modal');
-        }
-
-        // Convert YouTube URL to Embed URL if possible
+        // Convert YouTube URL to Embed URL if available
         function getYouTubeEmbedUrl(url) {
             if (!url) return null;
             const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
             return match ? `https://www.youtube.com/embed/${match[1]}` : null;
         }
 
-        // Open Episode Video Player / Coming Soon Modal
+        // Open Episode Video Player / Coming Soon Modal (Showcase Only)
         function openPlayerModal(epId) {
-            const ep = appState.episodes.find(e => e.id === epId);
+            const ep = PROJECT_DATA.episodes.find(e => e.id === epId);
             if (!ep) return;
 
             const badge = document.getElementById('player-badge');
@@ -1758,10 +1561,7 @@
                 content.innerHTML = `
                     <div class="text-5xl mb-3 animate-float">${ep.emoji || '🎥'}</div>
                     <p class="font-display font-bold text-xl text-anime-ink mb-1.5">กำลังเตรียมถ่ายทำ • COMING SOON!</p>
-                    <p class="text-xs sm:text-sm text-anime-ink/75 max-w-md mb-4">พื้นที่นี้รองรับการเพิ่มลิงก์วิดีโอ YouTube, TikTok หรือ Google Drive ในอนาคต</p>
-                    <button onclick="closePlayerModal(); openEpisodeModal('${ep.id}');" class="inline-flex items-center gap-1.5 bg-anime-yellow hover:bg-yellow-300 text-anime-ink font-display font-semibold text-sm px-5 py-2.5 rounded-full border-2 border-anime-ink shadow-anime-sm">
-                        <span>+ เพิ่มลิงก์วิดีโอ / ภาพปกตอนนี้</span>
-                    </button>
+                    <p class="text-xs sm:text-sm text-anime-ink/75 max-w-md">เตรียมพบกับความสนุกของ ${escapeHTML(ep.epNumber)} เร็วๆ นี้ ฝากติดตามแก๊ง DREAM WORLD VLOG ด้วยน้าา 💖✨</p>
                 `;
             }
 
@@ -1772,41 +1572,6 @@
             const content = document.getElementById('player-content');
             if (content) content.innerHTML = ''; // Stop playing embedded video
             closeModal('player-modal');
-        }
-
-        // Open Hero Cover Editor Modal
-        function openCoverModal() {
-            document.getElementById('edit-cover-url').value = appState.heroCoverUrl || '';
-            document.getElementById('edit-cover-file').value = '';
-            openModal('cover-modal');
-        }
-
-        function clearCoverImage() {
-            appState.heroCoverUrl = '';
-            appState.heroCoverManuallyCleared = true;
-            saveState();
-            renderHeroCover();
-            closeModal('cover-modal');
-            showToast('กลับมาใช้ภาพปกสวนสนุกสไตล์อนิเมะแล้ว! 🎡');
-        }
-
-        // Reset Confirmation Modal
-        function openResetConfirm() {
-            openModal('reset-modal');
-        }
-
-        function executeResetData() {
-            try {
-                localStorage.removeItem(STORAGE_KEY);
-            } catch (err) {
-                console.error(err);
-            }
-            appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
-            renderHeroCover();
-            renderEpisodes();
-            renderTeam();
-            closeModal('reset-modal');
-            showToast('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นเรียบร้อยแล้ว! ✨');
         }
 
         /* =================================================================== */
@@ -1837,101 +1602,8 @@
                 });
             }
 
-            // 2. Member Image File Upload (Auto-resized for Mobile)
-            const memberFileInput = document.getElementById('edit-member-file');
-            if (memberFileInput) {
-                memberFileInput.addEventListener('change', (e) => {
-                    const file = e.target.files && e.target.files[0];
-                    if (!file) return;
-                    resizeImageFile(file, 480, (dataUrl) => {
-                        document.getElementById('edit-member-image').value = dataUrl;
-                        const previewImg = document.getElementById('edit-member-preview');
-                        const previewWrap = document.getElementById('edit-member-preview-wrap');
-                        previewImg.src = dataUrl;
-                        previewWrap.classList.remove('hidden');
-                        previewWrap.classList.add('flex');
-                        showToast('โหลดรูปภาพเรียบร้อย กดบันทึกได้เลย! 📷');
-                    });
-                });
-            }
-
-            // 3. Member Edit Form Submit
-            const memberForm = document.getElementById('member-form');
-            if (memberForm) {
-                memberForm.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const id = Number(document.getElementById('edit-member-id').value);
-                    const member = appState.team.find(m => m.id === id);
-                    if (!member) return;
-
-                    member.name = document.getElementById('edit-member-name').value.trim() || member.name;
-                    member.role = document.getElementById('edit-member-role').value.trim();
-                    member.skill = document.getElementById('edit-member-skill').value.trim();
-                    member.imageUrl = document.getElementById('edit-member-image').value.trim();
-                    member.imageManuallyCleared = !member.imageUrl;
-                    // If Member #7 is edited with a real name or skill, turn off mystery placeholder
-                    if (member.id === 7 && (member.name !== 'สมาชิกคนที่ 7' || member.skill || member.imageUrl)) {
-                        member.isMystery = false;
-                        if (member.emoji === '❓') member.emoji = '🌟';
-                    }
-
-                    saveState();
-                    renderTeam();
-                    closeModal('member-modal');
-                    showToast(`บันทึกข้อมูลของ ${member.name} เรียบร้อยแล้ว! 💗`);
-                });
-            }
-
-            // 4. Episode Edit Form Submit
-            const epForm = document.getElementById('episode-form');
-            if (epForm) {
-                epForm.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const id = document.getElementById('edit-ep-id').value;
-                    const ep = appState.episodes.find(item => item.id === id);
-                    if (!ep) return;
-
-                    ep.title = document.getElementById('edit-ep-title').value.trim() || ep.title;
-                    ep.desc = document.getElementById('edit-ep-desc').value.trim();
-                    ep.thumbUrl = document.getElementById('edit-ep-thumb').value.trim();
-                    ep.videoUrl = document.getElementById('edit-ep-video').value.trim();
-
-                    saveState();
-                    renderEpisodes();
-                    closeModal('episode-modal');
-                    showToast(`อัปเดต ${ep.epNumber} เรียบร้อยแล้ว! 🎬`);
-                });
-            }
-
-            // 5. Hero Cover Upload & Submit
-            const coverFileInput = document.getElementById('edit-cover-file');
-            if (coverFileInput) {
-                coverFileInput.addEventListener('change', (e) => {
-                    const file = e.target.files && e.target.files[0];
-                    if (!file) return;
-                    resizeImageFile(file, 960, (dataUrl) => {
-                        document.getElementById('edit-cover-url').value = dataUrl;
-                        showToast('เลือกรูปภาพปกแล้ว กดบันทึกได้เลย! 🖼️');
-                    });
-                });
-            }
-
-            const coverForm = document.getElementById('cover-form');
-            if (coverForm) {
-                coverForm.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const newUrl = document.getElementById('edit-cover-url').value.trim();
-                    appState.heroCoverUrl = newUrl;
-                    appState.heroCoverManuallyCleared = !newUrl;
-                    saveState();
-                    renderHeroCover();
-                    closeModal('cover-modal');
-                    showToast('อัปเดตภาพปกโปรเจกต์แล้ว! ✨');
-                });
-            }
-
-            // 6. Close Modals on Backdrop Click or Escape Key
-            ['member-modal', 'profile-modal', 'episode-modal', 'player-modal', 'cover-modal', 'reset-modal'].forEach((id) => {
+            // 2. Close View Modals on Backdrop Click or Escape Key
+            ['profile-modal', 'player-modal'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.addEventListener('click', (e) => {
@@ -1945,7 +1617,7 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     closePlayerModal();
-                    ['member-modal', 'profile-modal', 'episode-modal', 'cover-modal', 'reset-modal'].forEach(closeModal);
+                    closeModal('profile-modal');
                 }
             });
         }
